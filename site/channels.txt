@@ -1,0 +1,16 @@
+# Channels LectureHub pulls from. One YouTube handle per line.
+# Optional subject hint after the handle: physics | maths | cs | space
+# (use a hint only for channels that are almost entirely one subject).
+# Edit this file on GitHub; the site rebuilds automatically.
+
+@mitocw
+@stanford
+@YaleCourses
+@caltech
+@nptelhrd
+@cs50 cs
+@OxfordMathematics maths
+@PerimeterInstitute physics
+@NASA space
+@NASAJPL space
+@fermilab physics
