@@ -13,10 +13,10 @@
 @stanford
 @YaleCourses
 @caltech
-@nptelhrd
+@nptelhrd                    # NPTEL (IITs/IISc)
 @cs50 cs
 @OxfordMathematics maths
-@PerimeterInstitute physics
+@pioutreach physics          # Perimeter Institute
 @NASA space
 @NASAJPL space
 @fermilab physics

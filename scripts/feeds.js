@@ -46,7 +46,13 @@ async function fetchText(url) {
 const feed = q => fetchText(`https://www.youtube.com/feeds/videos.xml?${q}`).then(parseFeed);
 
 async function resolveHandle(handle) {
-  const html = await fetchText(`https://www.youtube.com/${encodeURIComponent(handle).replace('%40', '@')}`);
+  // Try the @handle page, then legacy /user/ and /c/ addresses (e.g. NPTEL is still /user/nptelhrd).
+  const name = encodeURIComponent(handle.replace(/^@/, ''));
+  let html, lastErr;
+  for (const u of [`@${name}`, `user/${name}`, `c/${name}`]) {
+    try { html = await fetchText(`https://www.youtube.com/${u}`); break; } catch (e) { lastErr = e; }
+  }
+  if (!html) throw lastErr;
   const m = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/)
     || html.match(/"externalId":"(UC[\w-]{22})"/)
     || html.match(/"channelId":"(UC[\w-]{22})"/);
@@ -87,7 +93,8 @@ async function buildFromFeeds({ handles, prev = {}, log = console.log }) {
       const s = LH.classify(e.title, e.description, r.hint);
       if (s.length) { const v = LH.toVideo(asItem(e), s, r.title, r.id); if (v) vids.push(v); }
     }
-    log(`${r.title}: ${f.entries.length} recent, ${vids.length} matched`);
+    const skipped = f.entries.filter(e => !vids.some(v => v.id === e.id)).slice(0, 4).map(e => e.title);
+    log(`${r.title}: ${f.entries.length} recent, ${vids.length} matched${skipped.length ? `; skipped e.g. ${JSON.stringify(skipped)}` : ''}`);
     return vids;
   });
 
