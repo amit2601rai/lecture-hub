@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Builds site/library.json from site/channels.txt using the YouTube Data API.
-// Run by .github/workflows/pages.yml every 3 hours. Locally:
-//   YT_API_KEY=... node scripts/build-library.js
+// Builds site/library.json from site/channels.txt.
+// Default: key-free public YouTube feeds (latest ~15 uploads per channel).
+// If the YT_API_KEY secret is set: YouTube Data API (latest 50 uploads + automatic course discovery).
+// Course playlists listed in channels.txt are always read from feeds.
+// Run by .github/workflows/pages.yml every 3 hours. Locally: node scripts/build-library.js
 const fs = require('fs');
 const path = require('path');
 const LH = require('../site/core.js');
+const { buildFromFeeds, manualCourses } = require('./feeds.js');
 
 const SITE = path.join(__dirname, '..', 'site');
 const KEY = process.env.YT_API_KEY;
@@ -35,22 +38,25 @@ async function previous() {
 }
 
 (async () => {
-  if (!KEY) {
-    console.log('::warning::YT_API_KEY secret not set; deploying the page without library.json.');
-    return;
-  }
-  const handles = LH.parseChannels(fs.readFileSync(path.join(SITE, 'channels.txt'), 'utf8'));
+  const txt = fs.readFileSync(path.join(SITE, 'channels.txt'), 'utf8');
+  const handles = LH.parseChannels(txt);
+  const playlists = LH.parsePlaylists(txt);
   const prev = await previous();
+  const log = m => console.log(m);
+  console.log(`Mode: ${KEY ? 'YouTube Data API' : 'public feeds (no key)'} · ${handles.length} channels · ${playlists.length} course playlists`);
   console.log(`Previous library: ${(prev.videos || []).length} videos`);
 
-  const lib = await LH.buildLibrary({ yt, handles, prev, log: m => { if (!m.startsWith('Fetched')) console.log(m); } });
+  let lib = KEY
+    ? await LH.buildLibrary({ yt, handles, prev, log: m => { if (!m.startsWith('Fetched')) log(m); } })
+    : await buildFromFeeds({ handles, prev, log });
 
-  // Quick sanity check: don't overwrite a good library with an empty one (e.g. bad key/quota).
-  if (!lib.videos.length && (prev.videos || []).length) {
-    console.log('::warning::Fetch returned nothing; keeping previous library.');
-    fs.writeFileSync(path.join(SITE, 'library.json'), JSON.stringify(prev));
-    return;
-  }
-  fs.writeFileSync(path.join(SITE, 'library.json'), JSON.stringify(lib));
-  console.log(`Wrote ${lib.videos.length} videos, ${lib.courses.length} courses from ${lib.channels.length} channels.`);
+  const manual = await manualCourses(playlists, log);
+  const manualIds = new Set(manual.map(c => c.id));
+  lib.courses = [...manual, ...lib.courses.filter(c => !c.manual && !manualIds.has(c.id))];
+
+  // Don't overwrite a good library with an empty one (e.g. YouTube blocked the runner, bad key).
+  const out = (!lib.videos.length && (prev.videos || []).length) ? prev : lib;
+  if (out === prev) console.log('::warning::Fetch returned no videos; keeping previous library.');
+  fs.writeFileSync(path.join(SITE, 'library.json'), JSON.stringify(out));
+  console.log(`Wrote ${out.videos.length} videos, ${out.courses.length} courses from ${out.channels.length} channels.`);
 })().catch(e => { console.error(e); process.exit(1); });

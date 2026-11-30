@@ -1,8 +1,14 @@
-# Channels LectureHub pulls from. One YouTube handle per line.
-# Optional subject hint after the handle: physics | maths | cs | space
-# (use a hint only for channels that are almost entirely one subject).
+# What LectureHub pulls from. One entry per line; '#' starts a comment.
+#
+#   @handle [subject]       a channel, by its handle          e.g.  @mitocw
+#   UCxxxxxxxx [subject]    a channel, by its channel ID      (use if a handle fails to resolve)
+#   PLxxxxxxxx [subject]    a course playlist                 (the part after list= in a playlist link)
+#
+# subject (optional) = physics | maths | cs | space
+# Give channels a subject only if they are almost entirely one subject.
 # Edit this file on GitHub; the site rebuilds automatically.
 
+# --- Channels ---
 @mitocw
 @stanford
 @YaleCourses
@@ -14,3 +20,5 @@
 @NASA space
 @NASAJPL space
 @fermilab physics
+
+# --- Courses (add playlist IDs here) ---

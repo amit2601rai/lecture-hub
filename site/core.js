@@ -32,14 +32,19 @@
   }
   const isLecture = title => { const t = norm(title); return LECT.some(w => has(t, w)); };
 
-  // "@handle [subject]" per line, '#' comments allowed.
-  function parseChannels(text) {
-    const seen = new Set();
+  // channels.txt: one entry per line, '#' comments allowed.
+  //   @handle [subject]      a channel by handle
+  //   UCxxxxxxxx [subject]   a channel by ID
+  //   PLxxxxxxxx [subject]   a course playlist
+  function parseLines(text) {
     return String(text || '').split('\n')
       .map(l => l.replace(/#.*/, '').trim().split(/\s+/))
-      .filter(p => p[0] && p[0].startsWith('@') && !seen.has(p[0].toLowerCase()) && seen.add(p[0].toLowerCase()))
+      .filter(p => p[0])
       .map(([h, s]) => [h, SUBJ[s] ? s : null]);
   }
+  const uniqBy = arr => { const seen = new Set(); return arr.filter(([h]) => !seen.has(h.toLowerCase()) && seen.add(h.toLowerCase())); };
+  const parseChannels = text => uniqBy(parseLines(text).filter(([h]) => h.startsWith('@') || /^UC[\w-]{22}$/.test(h)));
+  const parsePlaylists = text => uniqBy(parseLines(text).filter(([h]) => /^(PL|OL)[\w-]{10,}$/.test(h)));
 
   function toVideo(it, subj, ch, cid) {
     const s = it.snippet, id = s.resourceId && s.resourceId.videoId;
@@ -101,7 +106,8 @@
       if (hit) { refs.push({ ...hit, hint: hint || null }); continue; }
       log(`Resolving ${h} (${i + 1}/${handles.length})…`);
       try {
-        const c = (await yt('channels', { part: 'snippet,contentDetails', forHandle: h })).items?.[0];
+        const q = h.startsWith('UC') ? { id: h } : { forHandle: h };
+        const c = (await yt('channels', { part: 'snippet,contentDetails', ...q })).items?.[0];
         if (c && c.contentDetails?.relatedPlaylists?.uploads) refs.push(refFromChannel(c, h, hint, 'curated'));
         else log(`Channel not found: ${h}`);
       } catch (e) { log(`${h}: ${e.message}`); }
@@ -132,13 +138,13 @@
     const fresh = { videos: res.flatMap(x => x[0]), courses: res.flatMap(x => x[1]), channels: refs, at: Date.now() };
     const old = {
       videos: (prev.videos || []).filter(v => keep.has(v.cid)),
-      courses: (prev.courses || []).filter(c => keep.has(c.cid)),
+      courses: (prev.courses || []).filter(c => c.manual || keep.has(c.cid)),
     };
     const out = mergeLibs(fresh, old);
     out.channels = refs;
     return out;
   }
 
-  const LH = { SUBJ, classify, isLecture, parseChannels, toVideo, pages, mergeLibs, subscriptionRefs, buildLibrary };
+  const LH = { SUBJ, classify, isLecture, parseChannels, parsePlaylists, toVideo, pool, pages, mergeLibs, subscriptionRefs, buildLibrary };
   if (typeof module === 'object' && module.exports) module.exports = LH; else root.LH = LH;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

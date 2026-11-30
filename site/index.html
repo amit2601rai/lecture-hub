@@ -86,7 +86,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   <section id="v-settings" class="set" hidden>
     <div>
       <h2>YouTube API key (optional)</h2>
-      <p>GitHub rebuilds the library every 3 hours, so this works without a key. Add one (restricted to this site's URL) for instant refresh and your extra channels below.</p>
+      <p>Not needed: GitHub rebuilds the library every 3 hours from YouTube's public feeds. A key (restricted to this site's URL) only adds instant refresh, your extra channels below, and in-app lesson lists for courses.</p>
       <input id="s-key" autocomplete="off" placeholder="AIza…">
     </div>
     <div>
@@ -200,7 +200,7 @@ function render(){
   }else{
     const list=lib.courses.filter(ok);
     $('v-list').innerHTML=list.length?`<div class="grid">${list.map(c=>`
-      <button class="card" data-c="${esc(c.id)}"><div class="thumb" style="background-image:url('${esc(c.th)}')"><span class="badge">${c.n} videos</span></div>
+      <button class="card" data-c="${esc(c.id)}"><div class="thumb" style="background-image:url('${esc(c.th)}')"><span class="badge">${c.n}${c.partial?'+':''} videos</span></div>
       <div class="meta"><div class="t">${esc(c.t)}</div><div class="sub">${dots(c.s)}<span>${esc(c.ch)}</span></div></div></button>`).join('')}</div>`:`<div class="empty">No courses yet.</div>`;
   }
 }
@@ -218,7 +218,7 @@ function openVideo(id){
 // Course lessons: fetched live with a key; otherwise opens the playlist in YouTube's own embed.
 async function openCourse(cid){
   const c=lib.courses.find(x=>x.id===cid);if(!c)return;
-  $('d-title').textContent=c.t;$('d-sub').innerHTML=`${dots(c.s)}<span>${esc(c.ch)} · ${c.n} videos</span><a href="https://www.youtube.com/playlist?list=${encodeURIComponent(cid)}" target="_blank" rel="noopener">Open in YouTube</a>`;
+  $('d-title').textContent=c.t;$('d-sub').innerHTML=`${dots(c.s)}<span>${esc(c.ch)} · ${c.n}${c.partial?'+':''} videos</span><a href="https://www.youtube.com/playlist?list=${encodeURIComponent(cid)}" target="_blank" rel="noopener">Open in YouTube</a>`;
   $('d-lessons').innerHTML='';$('dlg').showModal();
   if(!cfg.key&&!authed()){
     $('player').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(cid)}&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
