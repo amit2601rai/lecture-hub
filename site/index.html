@@ -85,23 +85,10 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   <section id="v-list"></section>
   <section id="v-settings" class="set" hidden>
     <div>
-      <h2>YouTube API key (optional)</h2>
-      <p>Not needed: GitHub rebuilds the library every 3 hours from YouTube's public feeds. A key (restricted to this site's URL) only adds instant refresh, your extra channels below, and in-app lesson lists for courses.</p>
-      <input id="s-key" autocomplete="off" placeholder="AIza…">
+      <h2>Library</h2>
+      <p id="s-info"></p>
     </div>
-    <div>
-      <h2>Google OAuth client ID (optional)</h2>
-      <p>Lets the app read your subscriptions. Create a Web client and add this site's origin under Authorized JavaScript origins.</p>
-      <input id="s-client" autocomplete="off" placeholder="1234-abc.apps.googleusercontent.com">
-      <div class="row" style="margin-top:10px"><button id="signin">Sign in with Google &amp; import subscriptions</button></div>
-    </div>
-    <div>
-      <h2>Extra channels (this device only)</h2>
-      <p>To add channels for every device, edit <code>site/channels.txt</code> on GitHub instead. One handle per line, optionally with a subject: <code>@3blue1brown maths</code>. Subjects: physics, maths, cs, systems, space.</p>
-      <textarea id="s-extra" rows="5" placeholder="@3blue1brown maths&#10;@numberphile maths"></textarea>
-    </div>
-    <div class="row"><button id="save">Save &amp; refresh</button><button id="reset">Clear cached library</button></div>
-    <p id="s-info"></p>
+    <div class="row"><button id="reset">Clear cached library</button></div>
   </section>
 </main>
 
@@ -123,12 +110,12 @@ const SUBJ=LH.SUBJ;
 
 // ---------- storage ----------
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let cfg=LS.get('lh.cfg',{key:'',clientId:'',extra:''});
+try{localStorage.removeItem('lh.cfg')}catch{}  // old API-key / sign-in settings
 let lib=LS.get('lh.lib',{videos:[],courses:[],channels:[],at:0});
 let ui=LS.get('lh.ui',{subj:Object.keys(SUBJ),lec:false});
 // Subjects added after you saved your filters start switched on.
 {const known=ui.known||['physics','maths','cs','space'];ui.subj=ui.subj.concat(Object.keys(SUBJ).filter(s=>!known.includes(s)&&!ui.subj.includes(s)));ui.known=Object.keys(SUBJ);LS.set('lh.ui',ui)}
-let token=null,tokenExp=0,busy=false,shown=120,channelsTxt='';
+let busy=false,shown=120;
 const STALE=3*3600e3;
 
 const $=id=>document.getElementById(id);
@@ -138,47 +125,17 @@ const ago=ts=>{if(!ts)return'';const d=(Date.now()-ts)/864e5;if(d<1/24)return Ma
 const summary=()=>`${lib.videos.length} videos · ${lib.courses.length} courses · updated ${ago(lib.at)}`;
 const stale=()=>!lib.at||Date.now()-lib.at>STALE;
 
-// ---------- YouTube API ----------
-const authed=()=>token&&Date.now()<tokenExp;
-async function yt(path,params){
-  const u=new URL('https://www.googleapis.com/youtube/v3/'+path);
-  for(const k in params)u.searchParams.set(k,params[k]);
-  const h={};
-  if(authed())h.Authorization='Bearer '+token;else u.searchParams.set('key',cfg.key);
-  const r=await fetch(u,{headers:h});
-  if(!r.ok){let m=r.status;try{m=(await r.json()).error.message}catch{}throw new Error('YouTube API: '+m)}
-  return r.json();
-}
-
-// Pull the library GitHub built (and the shared channel list) from this site.
+// ---------- library ----------
+// GitHub rebuilds library.json every 3 hours; the page just loads it.
 async function loadRemote(){
-  try{const r=await fetch('channels.txt',{cache:'no-store'});if(r.ok)channelsTxt=await r.text()}catch{}
   try{const r=await fetch('library.json',{cache:'no-store'});
     if(r.ok){const remote=await r.json();if((remote.at||0)>(lib.at||0)){lib=LH.mergeLibs(remote,lib);LS.set('lh.lib',lib)}}}catch{}
 }
-
 async function refresh(){
   if(busy)return;
-  busy=true;$('refresh').disabled=true;
-  try{
-    await loadRemote();
-    if(!cfg.key&&!authed()){render();status(lib.at?summary():'Library not built yet. Check the GitHub Action, or add an API key in Settings.');return}
-    const extraRefs=authed()?(status('Reading your subscriptions…'),await LH.subscriptionRefs(yt)):lib.channels.filter(c=>c.src==='sub');
-    const handles=LH.parseChannels(channelsTxt+'\n'+cfg.extra);
-    lib=await LH.buildLibrary({yt,handles,extraRefs,prev:lib,log:status});
-    LS.set('lh.lib',lib);status(summary());render();
-  }catch(e){status(e.message)}
+  busy=true;$('refresh').disabled=true;status('Refreshing…');
+  try{await loadRemote();render();status(lib.at?summary():'Library not built yet.')}
   finally{busy=false;$('refresh').disabled=false}
-}
-
-// ---------- Google sign-in (token model, for subscriptions) ----------
-function loadGIS(){return new Promise((ok,bad)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>bad(new Error('Could not load Google sign-in'));document.head.appendChild(s)})}
-async function signIn(){
-  saveCfg();
-  if(!cfg.clientId){status('Add an OAuth client ID first.');return}
-  try{await loadGIS()}catch(e){status(e.message);return}
-  google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'https://www.googleapis.com/auth/youtube.readonly',
-    callback:r=>{if(r.error){status('Sign-in failed: '+r.error);return}token=r.access_token;tokenExp=Date.now()+(r.expires_in-60)*1000;location.hash='latest';refresh()}}).requestAccessToken();
 }
 
 // ---------- rendering ----------
@@ -190,8 +147,7 @@ function render(){
   $('filters').hidden=v==='settings';$('v-settings').hidden=v!=='settings';$('v-list').hidden=v==='settings';
   $('chips').innerHTML=Object.keys(SUBJ).map(s=>`<button class="chip" style="--c:var(--${s})" data-s="${s}" aria-pressed="${ui.subj.includes(s)}">${SUBJ[s]}</button>`).join('');
   $('lec').checked=ui.lec;$('lec').parentElement.hidden=v!=='latest';
-  if(v==='settings'){$('s-key').value=cfg.key;$('s-client').value=cfg.clientId;$('s-extra').value=cfg.extra;
-    $('s-info').textContent=lib.at?`Library: ${lib.channels.length} channels, updated ${ago(lib.at)}. ${authed()?'Signed in.':''}`:'No library yet.';return}
+  if(v==='settings'){$('s-info').textContent=lib.at?`${lib.channels.length} channels · ${summary()}. Rebuilt by GitHub every 3 hours.`:'No library yet.';return}
   const q=$('q').value.trim().toLowerCase(),ok=x=>x.s.some(s=>ui.subj.includes(s))&&(!q||x.t.toLowerCase().includes(q)||x.ch.toLowerCase().includes(q));
   if(v==='latest'){
     const list=lib.videos.filter(x=>ok(x)&&(!ui.lec||x.lec));
@@ -217,26 +173,16 @@ function openVideo(id){
   $('d-title').textContent=v?.t||'';$('d-sub').innerHTML=v?`${dots(v.s)}<span>${esc(v.ch)}</span><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Open in YouTube</a>`:'';
   $('d-lessons').innerHTML='';play(id);$('dlg').showModal();
 }
-// Course lessons: fetched live with a key; otherwise opens the playlist in YouTube's own embed.
+// Courses play in YouTube's own playlist player (lesson list is in its menu).
 async function openCourse(cid){
   const c=lib.courses.find(x=>x.id===cid);if(!c)return;
   $('d-title').textContent=c.t;$('d-sub').innerHTML=`${dots(c.s)}<span>${esc(c.ch)} · ${c.n}${c.partial?'+':''} videos</span><a href="https://www.youtube.com/playlist?list=${encodeURIComponent(cid)}" target="_blank" rel="noopener">Open in YouTube</a>`;
   $('d-lessons').innerHTML='';$('dlg').showModal();
-  if(!cfg.key&&!authed()){
-    $('player').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(cid)}&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    return;
-  }
-  $('player').innerHTML='';$('d-lessons').innerHTML='<li class="sub">Loading lessons…</li>';
-  try{
-    const items=(await LH.pages(yt,'playlistItems',{part:'snippet',playlistId:cid,maxResults:'50'},4)).map(it=>LH.toVideo(it,c.s,c.ch,c.cid)).filter(Boolean);
-    $('d-lessons').innerHTML=items.map((v,i)=>`<li><button data-l="${esc(v.id)}"><b>${i+1}</b>${esc(v.t)}</button></li>`).join('');
-    if(items[0])play(items[0].id);
-  }catch(e){$('d-lessons').innerHTML=`<li class="sub">${esc(e.message)}</li>`}
+  $('player').innerHTML=`<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(cid)}&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
 function closeDlg(){$('player').innerHTML='';$('dlg').close()}
 
 // ---------- events ----------
-function saveCfg(){cfg={key:$('s-key').value.trim(),clientId:$('s-client').value.trim(),extra:$('s-extra').value};LS.set('lh.cfg',cfg)}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.s){const s=t.dataset.s,on=ui.subj.includes(s);if(on&&ui.subj.length===1)return;ui.subj=on?ui.subj.filter(x=>x!==s):ui.subj.concat(s);LS.set('lh.ui',ui);shown=120;render()}
@@ -251,13 +197,11 @@ $('dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
 $('q').oninput=()=>{shown=120;render()};
 $('lec').onchange=e=>{ui.lec=e.target.checked;LS.set('lh.ui',ui);render()};
-$('save').onclick=()=>{saveCfg();location.hash='latest';refresh()};
-$('signin').onclick=signIn;
 $('reset').onclick=()=>{lib={videos:[],courses:[],channels:[],at:0};LS.set('lh.lib',lib);render();refresh()};
 addEventListener('hashchange',render);
 
-// On open (and whenever you come back to the app): load GitHub's build; live-refresh only if still stale and a key is set.
-async function sync(){await loadRemote();render();if((cfg.key||authed())&&stale())refresh();else status(lib.at?summary():'Library not built yet.')}
+// On open (and whenever you come back to the app): load GitHub's latest build.
+async function sync(){await loadRemote();render();status(lib.at?summary():'Library not built yet.')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stale())sync()});
 render();
 sync();

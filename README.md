@@ -13,7 +13,7 @@ A GitHub Action (`.github/workflows/pages.yml`) runs **every 3 hours**, on every
 4. merges with the previously published `library.json` (so older lectures are kept, up to 3,000),
 5. deploys `site/` to GitHub Pages.
 
-The page loads that `library.json` on open, so it is fresh even if you haven't opened it in days. If you add your own API key in the page's Settings, it can also refresh live and include your YouTube subscriptions.
+The page loads that `library.json` on open, so it is fresh even if you haven't opened it in days. The page itself needs no key or sign-in; ↻ Refresh just reloads the latest build.
 
 ## One-time setup
 1. Repo → Settings → Pages → Source: **GitHub Actions**.
