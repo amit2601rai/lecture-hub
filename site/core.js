@@ -131,7 +131,7 @@
     const uniq = (arr, k) => { const m = new Map(); for (const x of arr) if (x && !m.has(x[k])) m.set(x[k], x); return [...m.values()]; };
     return {
       videos: uniq([...(a.videos || []), ...(b.videos || [])], 'id').sort((x, y) => y.at - x.at).slice(0, MAX_VIDEOS),
-      courses: uniq([...(a.courses || []), ...(b.courses || [])], 'id').sort((x, y) => y.n - x.n),
+      courses: uniq([...(a.courses || []), ...(b.courses || [])], 'id').sort((x, y) => (!!y.manual - !!x.manual) || (y.n || 0) - (x.n || 0)),  // hand-picked courses first
       channels: uniq([...(a.channels || []), ...(b.channels || [])], 'id'),
       at: Math.max(a.at || 0, b.at || 0),
     };

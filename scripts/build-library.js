@@ -52,6 +52,19 @@ async function previous() {
     : await buildFromFeeds({ handles, prev, log });
 
   const manual = await manualCourses(playlists, log);
+  // Feeds cap at 15 entries; with a key, fetch the real lesson counts (1 quota unit per 50 playlists).
+  if (KEY && manual.length) {
+    for (let i = 0; i < manual.length; i += 50) {
+      const batch = manual.slice(i, i + 50);
+      try {
+        const j = await yt('playlists', { part: 'contentDetails', id: batch.map(c => c.id).join(','), maxResults: '50' });
+        for (const p of j.items || []) {
+          const c = batch.find(x => x.id === p.id);
+          if (c && p.contentDetails?.itemCount) { c.n = p.contentDetails.itemCount; c.partial = false; }
+        }
+      } catch (e) { log(`::warning::Could not fetch playlist sizes: ${e.message}`); }
+    }
+  }
   const manualIds = new Set(manual.map(c => c.id));
   lib.courses = [...manual, ...lib.courses.filter(c => !c.manual && !manualIds.has(c.id))];
 
