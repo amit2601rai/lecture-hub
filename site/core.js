@@ -14,6 +14,59 @@
     systems: { 'distributed systems': 3, 'distributed system': 3, 'distributed computing': 3, 'distributed database': 3, 'distributed databases': 3, database: 3, databases: 3, dbms: 3, sql: 2, nosql: 3, postgres: 3, postgresql: 3, mysql: 3, sqlite: 3, innodb: 3, rocksdb: 3, myrocks: 3, vitess: 3, 'lsm tree': 3, 'b tree': 2, 'storage engine': 3, 'query optimization': 3, 'query optimizer': 3, 'query execution': 3, 'query planning': 3, 'concurrency control': 3, mvcc: 3, 'two phase commit': 3, 'two phase locking': 3, transactions: 1, 'acid': 1, 'crash recovery': 3, 'write ahead log': 3, 'buffer pool': 3, 'hash tables': 1, 'join algorithms': 3, raft: 2, paxos: 3, consensus: 1, 'state machine replication': 3, replication: 1, quorum: 2, quorums: 2, linearizability: 3, 'eventual consistency': 3, consistency: 1, 'cap theorem': 3, crdt: 3, crdts: 3, 'vector clocks': 3, 'logical clocks': 3, 'byzantine': 2, 'fault tolerance': 2, sharding: 3, partitioning: 1, spanner: 2, bigtable: 3, dynamodb: 3, 'apache cassandra': 3, cassandra: 1, zookeeper: 3, etcd: 3, foundationdb: 3, cockroachdb: 3, tidb: 3, mongodb: 2, redis: 2, 'apache kafka': 3, 'kafka streams': 3, 'kafka connect': 3, kafka: 1, flink: 3, 'apache flink': 3, 'apache spark': 3, pyspark: 3, spark: 1, hadoop: 3, mapreduce: 3, 'map reduce': 3, hdfs: 3, 'apache beam': 3, 'apache pinot': 3, pinot: 1, druid: 1, clickhouse: 3, duckdb: 3, snowflake: 1, bigquery: 3, redshift: 2, 'stream processing': 3, 'streaming systems': 3, 'event streaming': 3, 'batch processing': 3, 'data processing': 2, 'data pipeline': 2, 'data pipelines': 2, 'data engineering': 3, 'data warehouse': 3, 'data warehouses': 3, 'data lake': 3, lakehouse: 3, 'iceberg': 1, parquet: 3, olap: 3, oltp: 3, 'columnar': 2, 'column store': 3, 'big data': 2, 'event sourcing': 3, 'message queue': 3, 'message queues': 3, 'change data capture': 3, cdc: 1, 'data intensive': 3, 'data systems': 3, 'cloud computing': 2, 'key value': 2, 'storage systems': 3, 'file system': 2, 'file systems': 2, gfs: 2, osdi: 3, nsdi: 3, sosp: 3, vldb: 3, sigmod: 3, streaming: 1 },
     space: { astronomy: 3, astrophysics: 3, cosmology: 3, galaxy: 3, galaxies: 3, 'black hole': 3, 'black holes': 3, telescope: 3, jwst: 3, spacecraft: 3, astronaut: 3, 'solar system': 3, exoplanet: 3, exoplanets: 3, supernova: 3, 'dark matter': 3, 'dark energy': 3, 'big bang': 3, space: 2, nasa: 2, planet: 2, planets: 2, mars: 2, orbit: 2, rocket: 2, artemis: 2, webb: 2, moon: 1, stars: 1, launch: 1 },
   };
+  // Sub-topics inside each subject: [key, label, title phrases]. An item can carry several.
+  // Matched on the title only (whole words, like KW), so tags stay precise.
+  const TOPICS = {
+    physics: [
+      ['quantum', 'Quantum', ['quantum', 'qubit', 'qubits', 'entanglement', 'superposition', 'schrödinger', 'schrodinger', 'wave function']],
+      ['relativity', 'Relativity & Gravity', ['relativity', 'spacetime', 'lorentz', 'einstein', 'gravitation', 'gravity', 'gravitational waves', 'general relativity', 'special relativity']],
+      ['mechanics', 'Mechanics & Waves', ['classical mechanics', 'newtonian', 'newton', 'lagrangian', 'hamiltonian', 'kinematics', 'oscillations', 'vibrations', 'waves', 'torque', 'momentum', 'rigid body', 'fluid dynamics', 'fluids']],
+      ['em', 'Electromagnetism & Optics', ['electromagnetism', 'electrodynamics', 'electricity', 'magnetism', 'maxwell', 'optics', 'electric', 'magnetic', 'circuits', 'light']],
+      ['thermo', 'Thermo & Stat Mech', ['thermodynamics', 'statistical mechanics', 'statistical physics', 'entropy', 'heat', 'temperature', 'kinetic theory']],
+      ['particle', 'Particles & Fields', ['particle physics', 'particles', 'higgs', 'neutrino', 'neutrinos', 'muon', 'quark', 'quarks', 'collider', 'lhc', 'standard model', 'field theory', 'qft', 'string theory', 'gauge theory', 'antimatter']],
+      ['condensed', 'Condensed Matter', ['condensed matter', 'superconductivity', 'superconductor', 'superconductors', 'solid state', 'phases of matter', 'topological', 'materials', 'crystal', 'crystals']],
+    ],
+    maths: [
+      ['algebra', 'Algebra', ['algebra', 'linear algebra', 'group theory', 'groups', 'rings', 'fields', 'matrix', 'matrices', 'eigenvalues', 'category theory', 'representation theory']],
+      ['analysis', 'Calculus & Analysis', ['calculus', 'analysis', 'real analysis', 'complex analysis', 'integral', 'integrals', 'integration', 'derivative', 'derivatives', 'limits', 'series', 'fourier']],
+      ['geometry', 'Geometry & Topology', ['geometry', 'topology', 'manifold', 'manifolds', 'knot', 'knots', 'curvature', 'surfaces', 'shapes']],
+      ['numbers', 'Number Theory', ['number theory', 'prime', 'primes', 'riemann', 'modular', 'diophantine', 'integers', 'fermat']],
+      ['probability', 'Probability & Statistics', ['probability', 'statistics', 'random', 'randomness', 'stochastic', 'bayesian', 'markov']],
+      ['de', 'Differential Equations', ['differential equations', 'differential equation', 'ode', 'odes', 'pde', 'pdes', 'dynamical systems', 'chaos']],
+      ['discrete', 'Combinatorics & Logic', ['combinatorics', 'graph theory', 'logic', 'set theory', 'proof', 'proofs', 'gödel', 'godel', 'infinity']],
+    ],
+    cs: [
+      ['algorithms', 'Algorithms', ['algorithm', 'algorithms', 'data structures', 'sorting', 'dynamic programming', 'graph algorithms', 'hash', 'hashing']],
+      ['ai', 'AI & ML', ['machine learning', 'deep learning', 'neural network', 'neural networks', 'ai', 'llm', 'llms', 'large language models', 'transformer', 'transformers', 'gpt', 'reinforcement learning', 'computer vision', 'nlp', 'artificial intelligence', 'diffusion']],
+      ['theory', 'Theory of Computation', ['theory of computation', 'complexity theory', 'computational complexity', 'automata', 'turing', 'computability', 'p vs np', 'np', 'quantum computing', 'lower bounds']],
+      ['programming', 'Programming & Languages', ['programming', 'python', 'java', 'rust', 'cpp', 'javascript', 'haskell', 'compiler', 'compilers', 'programming languages', 'software', 'code', 'coding']],
+      ['security', 'Security & Crypto', ['security', 'cryptography', 'encryption', 'crypto', 'privacy', 'attack', 'attacks', 'hacking', 'vulnerability']],
+      ['hardware', 'Hardware & OS', ['computer architecture', 'operating systems', 'operating system', 'cpu', 'gpu', 'gpus', 'hardware', 'kernel', 'linux', 'processor', 'transistor', 'transistors', 'breadboard', 'memory']],
+      ['networking', 'Networking', ['networking', 'network', 'networks', 'internet', 'tcp', 'http', 'protocol', 'protocols', 'dns', 'routing']],
+    ],
+    systems: [
+      ['distributed', 'Distributed Systems', ['distributed systems', 'distributed system', 'distributed', 'consensus', 'raft', 'paxos', 'replication', 'linearizability', 'consistency', 'crdt', 'crdts', 'spanner', 'zookeeper', 'etcd', 'byzantine', 'quorum', 'quorums', 'fault tolerance', 'clocks', 'two generals']],
+      ['databases', 'Databases', ['database', 'databases', 'dbms', 'sql', 'nosql', 'postgres', 'postgresql', 'mysql', 'sqlite', 'query', 'queries', 'transactions', 'index', 'indexes', 'b tree', 'lsm tree', 'storage engine', 'mvcc', 'concurrency control', 'rocksdb', 'innodb', 'vitess', 'olap', 'oltp', 'duckdb', 'clickhouse', 'buffer pool', 'buffer pools', 'join', 'joins', 'recovery', 'logging']],
+      ['streaming', 'Stream Processing', ['stream processing', 'streaming', 'streams', 'kafka', 'flink', 'event streaming', 'pulsar', 'real time', 'cdc', 'change data capture', 'event driven']],
+      ['batch', 'Batch & Big Data', ['batch', 'batch processing', 'spark', 'pyspark', 'hadoop', 'mapreduce', 'map reduce', 'big data', 'data warehouse', 'lakehouse', 'data lake', 'parquet', 'iceberg', 'delta lake', 'bigquery', 'snowflake', 'data engineering', 'data pipeline', 'data pipelines', 'etl']],
+      ['storage', 'Storage & File Systems', ['storage', 'file system', 'file systems', 'gfs', 'hdfs', 'ssd', 'ssds', 'disk', 'object storage', 's3', 'caching', 'cache']],
+    ],
+    space: [
+      ['cosmology', 'Cosmology', ['cosmology', 'big bang', 'dark matter', 'dark energy', 'universe', 'inflation', 'cmb', 'cosmic']],
+      ['stars', 'Stars & Black Holes', ['black hole', 'black holes', 'neutron star', 'neutron stars', 'star', 'stars', 'supernova', 'stellar', 'sun', 'solar', 'pulsar', 'nebula']],
+      ['planets', 'Planets & Moons', ['planet', 'planets', 'exoplanet', 'exoplanets', 'mars', 'jupiter', 'saturn', 'moon', 'moons', 'solar system', 'venus', 'asteroid', 'asteroids', 'comet', 'earth']],
+      ['telescopes', 'Telescopes', ['telescope', 'telescopes', 'webb', 'jwst', 'hubble', 'observatory', 'euclid', 'rubin']],
+      ['missions', 'Missions & Spaceflight', ['launch', 'rocket', 'rockets', 'spacecraft', 'astronaut', 'astronauts', 'artemis', 'iss', 'space station', 'mission', 'missions', 'orbit', 'starship', 'falcon', 'landing', 'lander', 'rover']],
+    ],
+  };
+
+  // ['physics:quantum', 'space:stars', …] for an item already classified into `subjects`.
+  function topicsFor(title, subjects) {
+    const t = norm(title), out = [];
+    for (const s of subjects || []) for (const [k, , words] of TOPICS[s] || []) if (words.some(w => has(t, w))) out.push(s + ':' + k);
+    return out;
+  }
+
   const EXCL = ['commencement', 'graduation', 'admissions', 'campus tour', 'alumni', 'football', 'basketball', 'athletics', 'trailer', 'shorts', 'private video', 'deleted video'];
   const LECT = ['lecture', 'lec', 'course', 'class', 'seminar', 'colloquium', 'tutorial', 'part', 'episode', 'module', 'week', 'chapter', 'problem set', 'recitation'];
   const THRESH = 4;
@@ -149,6 +202,6 @@
     return out;
   }
 
-  const LH = { SUBJ, classify, isLecture, parseChannels, parsePlaylists, toVideo, pool, pages, mergeLibs, subscriptionRefs, buildLibrary };
+  const LH = { SUBJ, TOPICS, topicsFor, classify, isLecture, parseChannels, parsePlaylists, toVideo, pool, pages, mergeLibs, subscriptionRefs, buildLibrary };
   if (typeof module === 'object' && module.exports) module.exports = LH; else root.LH = LH;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

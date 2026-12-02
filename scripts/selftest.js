@@ -26,6 +26,17 @@ const cases = [
 ];
 for (const [t, want, hint] of cases) assert.deepStrictEqual(cls(t, hint), want, `classify(${JSON.stringify(t)}, ${hint})`);
 
+// Sub-topic tags
+const tp = (t, s) => LH.topicsFor(t, s);
+assert.deepStrictEqual(tp('Lecture 6: Raft (MIT 6.824 Distributed Systems)', ['cs', 'systems']), ['systems:distributed']);
+assert.deepStrictEqual(tp('#05 - Buffer Pools (CMU Intro to Database Systems)', ['cs', 'systems']), ['systems:databases']);
+assert.deepStrictEqual(tp('Introduction to Stream Processing with Apache Flink', ['systems']), ['systems:streaming']);
+assert.deepStrictEqual(tp('8.04 Quantum Physics I, Spring 2013', ['physics']), ['physics:quantum']);
+assert.deepStrictEqual(tp('Webb spots a supernova in a distant galaxy', ['space']), ['space:stars', 'space:telescopes']);
+assert.deepStrictEqual(tp('Holiday party', ['physics']), []);
+for (const s in LH.TOPICS) assert.ok(LH.SUBJ[s], `TOPICS.${s} must be a subject`);
+for (const s in LH.SUBJ) assert.ok(LH.TOPICS[s], `subject ${s} needs TOPICS`);
+
 const wrap = d => `<html><script>var ytInitialData = ${JSON.stringify(d)};</script></html>`;
 const grid = wrap({ contents: [{ gridPlaylistRenderer: {
   playlistId: 'PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB', title: { runs: [{ text: 'MIT 6.824 Distributed Systems (Spring 2020)' }] },
