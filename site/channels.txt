@@ -43,7 +43,6 @@ UC_7WrbZTCODu1o_kfUMq88g systems   # MIT 6.824 Distributed Systems (Robert Morri
 @FlinkForward systems        # Apache Flink / stream processing
 @Confluent systems           # Apache Kafka / event streaming
 @Databricks systems          # Apache Spark / lakehouse
-@DataCouncil systems         # data engineering & infrastructure talks
 
 # --- Courses: distributed systems & databases ---
 PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB systems   # MIT 6.824 Distributed Systems, Spring 2020

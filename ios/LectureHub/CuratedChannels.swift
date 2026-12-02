@@ -36,6 +36,5 @@ enum CuratedChannels {
         .init(handle: "@FlinkForward", hint: .systems),
         .init(handle: "@Confluent", hint: .systems),
         .init(handle: "@Databricks", hint: .systems),
-        .init(handle: "@DataCouncil", hint: .systems),
     ]
 }
