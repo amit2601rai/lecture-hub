@@ -4,21 +4,60 @@
 #   UCxxxxxxxx [subject]    a channel, by its channel ID      (use if a handle fails to resolve)
 #   PLxxxxxxxx [subject]    a course playlist                 (the part after list= in a playlist link)
 #
-# subject (optional) = physics | maths | cs | space
+# subject (optional) = physics | maths | cs | systems | space
+#   systems = distributed systems, databases, batch & stream processing
 # Give channels a subject only if they are almost entirely one subject.
+# Every channel's public Playlists tab is also scanned for courses automatically.
+# If a handle can't be resolved, the Action log says so: replace it with the UC… channel ID.
 # Edit this file on GitHub; the site rebuilds automatically.
 
-# --- Channels ---
+# --- Universities ---
 @mitocw
 @stanford
+@StanfordOnline
 @YaleCourses
 @caltech
 @nptelhrd                    # NPTEL (IITs/IISc)
 @cs50 cs
 @OxfordMathematics maths
+UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
+
+# --- Physics research institutes (lecture series, schools, colloquia) ---
 @pioutreach physics          # Perimeter Institute
-@NASA space
-@NASAJPL space
+@videosfromIAS               # Institute for Advanced Study, Princeton
+@ICTStalks                   # ICTS-TIFR, Bengaluru
+@ICTPchannel                 # ICTP, Trieste
+@CERN physics
 @fermilab physics
 
-# --- Courses (add playlist IDs here) ---
+# --- Space ---
+@NASA space
+@NASAJPL space
+
+# --- Distributed systems, databases, batch & streaming ---
+@CMUDatabaseGroup systems    # Andy Pavlo: 15-445 / 15-721 + database seminar series
+UC_7WrbZTCODu1o_kfUMq88g systems   # MIT 6.824 Distributed Systems (Robert Morris)
+@usenix                      # OSDI / NSDI / FAST / ATC talks
+@StrangeLoopConf
+@PapersWeLove
+@FlinkForward systems        # Apache Flink / stream processing
+@Confluent systems           # Apache Kafka / event streaming
+@Databricks systems          # Apache Spark / lakehouse
+@DataCouncil systems         # data engineering & infrastructure talks
+
+# --- Courses: distributed systems & databases ---
+PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB systems   # MIT 6.824 Distributed Systems, Spring 2020
+PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB systems   # Cambridge Distributed Systems (Martin Kleppmann)
+PLNPUF5QyWU8O0Wd8QDh9KaM1ggsxspJ31 systems   # UC Santa Cruz CSE138 Distributed Systems (Lindsey Kuper)
+PLYp4IGUhNFmw8USiYMJvCUjZe79fvyYge systems   # UC Berkeley CS186 Database Systems
+
+# --- Courses: physics ---
+PLFE3074A4CB751B2B physics   # Yale PHYS 200 Fundamentals of Physics I (R. Shankar)
+PLD07B2225BB40E582 physics   # Yale PHYS 201 Fundamentals of Physics II (R. Shankar)
+PL47F408D36D4CF129 physics   # Stanford: Susskind, The Theoretical Minimum - Classical Mechanics (2011)
+PL189C0DCE90CB6D81 physics   # Stanford: Susskind, Classical Mechanics (2007)
+PLyQSN7X0ro203puVhQsmCj9qhlFQ-As8e physics   # MIT: Walter Lewin lectures
+PLyQSN7X0ro2314mKyUiOILaOC2hk6Pc3j physics   # MIT: Walter Lewin lectures
+PLyQSN7X0ro22WeXM2QCKJm2NP_xHpGV89 physics   # MIT: Walter Lewin lectures
+PL5E4E56893588CBA8 physics   # IIT Madras: Classical Physics (V. Balakrishnan)
+PLB368471AD70B8A6B physics   # IIT Madras: Special Topics in Classical Mechanics (P. C. Deshmukh)

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds site/library.json from site/channels.txt.
-// Default: key-free public YouTube feeds (latest ~15 uploads per channel).
+// Default: key-free public YouTube feeds (latest ~15 uploads per channel) + each channel's
+// public Playlists tab (course discovery).
 // If the YT_API_KEY secret is set: YouTube Data API (latest 50 uploads + automatic course discovery).
 // Course playlists listed in channels.txt are always read from feeds.
 // Run by .github/workflows/pages.yml every 3 hours. Locally: node scripts/build-library.js

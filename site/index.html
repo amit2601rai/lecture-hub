@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1020;--panel:#161a30;--line:#262b4a;--ink:#eef0ff;--mute:#9aa0c3;--acc:#7c9cff;
---physics:#5b8cff;--maths:#f5a623;--cs:#3ecf8e;--space:#c77dff}
+--physics:#5b8cff;--maths:#f5a623;--cs:#3ecf8e;--systems:#ff7a59;--space:#c77dff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -97,7 +97,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     </div>
     <div>
       <h2>Extra channels (this device only)</h2>
-      <p>To add channels for every device, edit <code>site/channels.txt</code> on GitHub instead. One handle per line, optionally with a subject: <code>@3blue1brown maths</code>. Subjects: physics, maths, cs, space.</p>
+      <p>To add channels for every device, edit <code>site/channels.txt</code> on GitHub instead. One handle per line, optionally with a subject: <code>@3blue1brown maths</code>. Subjects: physics, maths, cs, systems, space.</p>
       <textarea id="s-extra" rows="5" placeholder="@3blue1brown maths&#10;@numberphile maths"></textarea>
     </div>
     <div class="row"><button id="save">Save &amp; refresh</button><button id="reset">Clear cached library</button></div>
@@ -126,6 +126,8 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let cfg=LS.get('lh.cfg',{key:'',clientId:'',extra:''});
 let lib=LS.get('lh.lib',{videos:[],courses:[],channels:[],at:0});
 let ui=LS.get('lh.ui',{subj:Object.keys(SUBJ),lec:false});
+// Subjects added after you saved your filters start switched on.
+{const known=ui.known||['physics','maths','cs','space'];ui.subj=ui.subj.concat(Object.keys(SUBJ).filter(s=>!known.includes(s)&&!ui.subj.includes(s)));ui.known=Object.keys(SUBJ);LS.set('lh.ui',ui)}
 let token=null,tokenExp=0,busy=false,shown=120,channelsTxt='';
 const STALE=3*3600e3;
 

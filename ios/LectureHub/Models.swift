@@ -1,8 +1,9 @@
 import Foundation
 
-/// The four subjects the app is allowed to show. Everything else is filtered out.
+/// The subjects the app is allowed to show. Everything else is filtered out.
+/// `.systems` = distributed systems, databases, batch & stream processing.
 enum Subject: String, CaseIterable, Codable, Identifiable, Hashable {
-    case physics, maths, computerScience, space
+    case physics, maths, computerScience, systems, space
 
     var id: String { rawValue }
 
@@ -11,6 +12,7 @@ enum Subject: String, CaseIterable, Codable, Identifiable, Hashable {
         case .physics: return "Physics"
         case .maths: return "Maths"
         case .computerScience: return "CS"
+        case .systems: return "Systems"
         case .space: return "Space"
         }
     }
@@ -21,6 +23,7 @@ enum Subject: String, CaseIterable, Codable, Identifiable, Hashable {
         case .physics: return "atom"
         case .maths: return "function"
         case .computerScience: return "cpu"
+        case .systems: return "server.rack"
         case .space: return "moon.stars"
         }
     }

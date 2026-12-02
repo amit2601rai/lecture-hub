@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Self-test (classifier + parsers, offline)
+        run: node scripts/selftest.js
       - name: Build library.json
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}

@@ -23,5 +23,19 @@ enum CuratedChannels {
         .init(handle: "@NASA", hint: .space),
         .init(handle: "@NASAJPL", hint: .space),
         .init(handle: "@fermilab", hint: .physics),
+        .init(handle: "@StanfordOnline", hint: nil),
+        .init(handle: "@videosfromIAS", hint: nil),          // Institute for Advanced Study
+        .init(handle: "@ICTStalks", hint: nil),              // ICTS-TIFR
+        .init(handle: "@ICTPchannel", hint: nil),            // ICTP Trieste
+        .init(handle: "@CERN", hint: .physics),
+        // Distributed systems, databases, batch & streaming
+        .init(handle: "@CMUDatabaseGroup", hint: .systems),  // CMU 15-445 / 15-721
+        .init(handle: "@usenix", hint: nil),                 // OSDI / NSDI / FAST talks
+        .init(handle: "@StrangeLoopConf", hint: nil),
+        .init(handle: "@PapersWeLove", hint: nil),
+        .init(handle: "@FlinkForward", hint: .systems),
+        .init(handle: "@Confluent", hint: .systems),
+        .init(handle: "@Databricks", hint: .systems),
+        .init(handle: "@DataCouncil", hint: .systems),
     ]
 }

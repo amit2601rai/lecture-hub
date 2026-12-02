@@ -24,8 +24,13 @@ final class LibraryStore {
 
     init(auth: AuthService) {
         self.auth = auth
-        let saved = (UserDefaults.standard.stringArray(forKey: "subjects") ?? []).compactMap(Subject.init)
-        selectedSubjects = saved.isEmpty ? Set(Subject.allCases) : Set(saved)
+        let defaults = UserDefaults.standard
+        let saved = (defaults.stringArray(forKey: "subjects") ?? []).compactMap(Subject.init)
+        // Subjects added in a later version start switched on.
+        let known = Set((defaults.stringArray(forKey: "knownSubjects") ?? ["physics", "maths", "computerScience", "space"]).compactMap(Subject.init))
+        let added = Set(Subject.allCases).subtracting(known)
+        selectedSubjects = saved.isEmpty ? Set(Subject.allCases) : Set(saved).union(added)
+        defaults.set(Subject.allCases.map(\.rawValue), forKey: "knownSubjects")
     }
 
     var filteredVideos: [Video] {

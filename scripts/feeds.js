@@ -3,6 +3,7 @@
 //   https://www.youtube.com/feeds/videos.xml?channel_id=UC...          (fallback)
 //   https://www.youtube.com/feeds/videos.xml?playlist_id=PL...          (a course playlist)
 // Handles (@name) are turned into channel IDs once by reading the channel page, then cached.
+// Courses are discovered from each channel's public Playlists tab (https://www.youtube.com/channel/UC…/playlists).
 const LH = require('../site/core.js');
 
 const HEADERS = {
@@ -61,6 +62,62 @@ async function resolveHandle(handle) {
   return { id: m[1], title: t ? decode(t[1]) : handle };
 }
 
+// ---- Course discovery without a key: read the channel's public "Playlists" tab. ----
+// The page embeds its data as JSON (`ytInitialData`). YouTube has used two shapes for playlist
+// tiles (gridPlaylistRenderer, and the newer lockupViewModel); we walk the JSON and accept both.
+function initialData(html) {
+  const m = html.match(/ytInitialData"?\]?\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch { return null; }
+}
+
+const textOf = t => !t ? '' : typeof t === 'string' ? t
+  : t.simpleText || t.content || (t.runs || []).map(r => r.text).join('') || '';
+
+function parsePlaylistsPage(html) {
+  const data = initialData(html);
+  if (!data) return [];
+  const out = new Map();
+  const add = (id, title, node) => {
+    if (!/^PL[\w-]{10,}$/.test(id || '') || !title || out.has(id)) return;
+    const s = JSON.stringify(node);
+    const cnt = s.match(/"(\d[\d,]*) (?:videos|video|lessons|episodes)"/);
+    const th = s.match(/https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//);
+    out.set(id, { id, t: title, n: cnt ? +cnt[1].replace(/,/g, '') : 0,
+      th: th ? `https://i.ytimg.com/vi/${th[1]}/mqdefault.jpg` : '' });
+  };
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    for (const k of ['gridPlaylistRenderer', 'playlistRenderer']) {
+      const r = o[k];
+      if (r) add(r.playlistId, textOf(r.title), r);
+    }
+    const l = o.lockupViewModel;
+    if (l && /PLAYLIST/.test(l.contentType || '')) {
+      add(l.contentId, textOf(l.metadata?.lockupMetadataViewModel?.title), l);
+    }
+    for (const k in o) walk(o[k]);
+  })(data);
+  return [...out.values()];
+}
+
+const MAX_DISCOVERED = 40;   // per channel
+
+async function discoverCourses(r, log) {
+  const html = await fetchText(`https://www.youtube.com/channel/${r.id}/playlists?view=1`);
+  const found = parsePlaylistsPage(html);
+  const out = [];
+  for (const p of found) {
+    if (p.n && p.n < 3) continue;
+    const s = LH.classify(p.t, '', r.hint);
+    if (s.length) out.push({ id: p.id, t: p.t, ch: r.title, cid: r.id, n: p.n, th: p.th, s });
+    if (out.length >= MAX_DISCOVERED) break;
+  }
+  if (!found.length) log(`::notice::${r.title}: no playlists read from the Playlists tab`);
+  return out;
+}
+
 // Same shape as an API playlistItem, so core.js classify/toVideo can be reused.
 const asItem = e => ({ snippet: { title: e.title, description: e.description, publishedAt: e.published, resourceId: { videoId: e.id } } });
 
@@ -94,12 +151,13 @@ async function buildFromFeeds({ handles, prev = {}, log = console.log }) {
       if (s.length) { const v = LH.toVideo(asItem(e), s, r.title, r.id); if (v) vids.push(v); }
     }
     const skipped = f.entries.filter(e => !vids.some(v => v.id === e.id)).slice(0, 4).map(e => e.title);
-    log(`${r.title}: ${f.entries.length} recent, ${vids.length} matched${skipped.length ? `; skipped e.g. ${JSON.stringify(skipped)}` : ''}`);
-    return vids;
+    const crs = await discoverCourses(r, log).catch(e => { log(`::notice::${r.title}: playlists tab unreadable (${e.message})`); return []; });
+    log(`${r.title}: ${f.entries.length} recent, ${vids.length} matched, ${crs.length} courses${skipped.length ? `; skipped e.g. ${JSON.stringify(skipped)}` : ''}`);
+    return [vids, crs];
   });
 
   const keep = new Set(refs.map(r => r.id));
-  const fresh = { videos: res.flat(), courses: [], channels: refs, at: Date.now() };
+  const fresh = { videos: res.flatMap(x => x[0]), courses: res.flatMap(x => x[1]), channels: refs, at: Date.now() };
   const old = {
     videos: (prev.videos || []).filter(v => keep.has(v.cid)),
     courses: (prev.courses || []).filter(c => keep.has(c.cid)),   // API-discovered courses stay until their channel is removed
@@ -124,4 +182,4 @@ async function manualCourses(playlists, log = console.log) {
   return out;
 }
 
-module.exports = { parseFeed, buildFromFeeds, manualCourses };
+module.exports = { parseFeed, parsePlaylistsPage, buildFromFeeds, manualCourses };
