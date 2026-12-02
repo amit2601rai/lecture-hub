@@ -36,8 +36,7 @@ UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 @DrPhysicsA physics
 @TheRoyalInstitution
 @PBSSpaceTime
-@SLACNationalAcceleratorLab
-@harvardcmsa                 # Harvard Center of Mathematical Sciences & Applications
+@harvardcmsa7486 maths                 # Harvard Center of Mathematical Sciences & Applications
 
 # --- Maths: universities, institutes & explainers ---
 @3blue1brown maths
@@ -47,8 +46,6 @@ UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 @ProfessorLeonard maths
 @IPAMUCLA maths              # Institute for Pure & Applied Mathematics
 @FieldsInstitute maths
-@TheIsaacNewtonInstitute     # Cambridge
-@SLMathInstitute maths       # SLMath (formerly MSRI), Berkeley
 
 # --- Computer science: universities, theory & practice ---
 @SimonsInstitute cs          # Simons Institute for the Theory of Computing, Berkeley
@@ -66,7 +63,7 @@ UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 # --- Space ---
 @NASA space
 @NASAJPL space
-@ESA space
+UCIBaDdAbGlFDeS33shmlD0A space   # European Space Agency
 @scottmanley space
 
 # --- Distributed systems, databases, batch & streaming ---
