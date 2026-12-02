@@ -17,7 +17,7 @@
 @StanfordOnline
 @YaleCourses
 @caltech
-@nptelhrd                    # NPTEL (IITs/IISc)
+UC640y4UvDAlya_WOj5U4pfA     # NPTEL (IITs/IISc) — ID, because the API can't resolve its old "nptelhrd" name
 @cs50 cs
 @OxfordMathematics maths
 UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
