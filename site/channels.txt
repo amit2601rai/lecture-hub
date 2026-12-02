@@ -30,9 +30,44 @@ UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 @CERN physics
 @fermilab physics
 
+# --- Physics: lectures & explainers ---
+@sixtysymbols physics        # University of Nottingham physicists
+@SeanCarroll physics         # The Biggest Ideas in the Universe
+@DrPhysicsA physics
+@TheRoyalInstitution
+@PBSSpaceTime
+@SLACNationalAcceleratorLab
+@harvardcmsa                 # Harvard Center of Mathematical Sciences & Applications
+
+# --- Maths: universities, institutes & explainers ---
+@3blue1brown maths
+@numberphile maths
+@Mathologer maths
+@MichaelPennMath maths
+@ProfessorLeonard maths
+@IPAMUCLA maths              # Institute for Pure & Applied Mathematics
+@FieldsInstitute maths
+@TheIsaacNewtonInstitute     # Cambridge
+@SLMathInstitute maths       # SLMath (formerly MSRI), Berkeley
+
+# --- Computer science: universities, theory & practice ---
+@SimonsInstitute cs          # Simons Institute for the Theory of Computing, Berkeley
+@MITCSAIL cs
+@uwcse cs                    # University of Washington Allen School
+@computerphile cs            # University of Nottingham
+@AndrejKarpathy cs
+@BenEater cs
+@GoogleTechTalks cs
+@GOTO- cs                    # GOTO Conferences
+@InfoQ cs
+@hnasr systems               # Hussein Nasser: databases & backend engineering
+@jonhoo systems              # Jon Gjengset: Rust, concurrency, systems
+
 # --- Space ---
 @NASA space
 @NASAJPL space
+@ESA space
+@scottmanley space
 
 # --- Distributed systems, databases, batch & streaming ---
 @CMUDatabaseGroup systems    # Andy Pavlo: 15-445 / 15-721 + database seminar series
