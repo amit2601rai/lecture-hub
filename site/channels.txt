@@ -4,7 +4,8 @@
 #   UCxxxxxxxx [subject]    a channel, by its channel ID      (use if a handle fails to resolve)
 #   PLxxxxxxxx [subject]    a course playlist                 (the part after list= in a playlist link)
 #
-# subject (optional) = physics | maths | cs | systems | space
+# subject (optional) = physics | maths | cs | ai | systems | space
+#   ai      = AI research: foundations, the maths, models, training (not using AI tools)
 #   systems = distributed systems, databases, batch & stream processing
 # Give channels a subject only if they are almost entirely one subject.
 # Every channel's public Playlists tab is also scanned for courses automatically.
@@ -52,13 +53,25 @@ UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 @MITCSAIL cs
 @uwcse cs                    # University of Washington Allen School
 @computerphile cs            # University of Nottingham
-@AndrejKarpathy cs
 @BenEater cs
 @GoogleTechTalks cs
 @GOTO- cs                    # GOTO Conferences
 @InfoQ cs
 @hnasr systems               # Hussein Nasser: databases & backend engineering
 @jonhoo systems              # Jon Gjengset: Rust, concurrency, systems
+
+# --- AI research: foundations, models, the maths ---
+@AndrejKarpathy ai           # Neural Networks: Zero to Hero, nanoGPT
+@umarjamilai ai              # transformers, diffusion, LLMs implemented from scratch
+@YannicKilcher ai            # paper walkthroughs
+@MachineLearningStreetTalk ai   # long-form interviews with researchers
+@Google_DeepMind             # DeepMind research talks
+@anthropic-ai                # research talks (product videos are filtered out)
+@alfcnz ai                   # Alfredo Canziani, NYU Deep Learning
+@Eigensteve                  # Steve Brunton: data-driven science, ML maths
+@srush_nlp ai                # Sasha Rush: transformers & LLM internals
+@MutualInformation ai        # ML maths explained
+@TTIC_Connect                # Toyota Technological Institute at Chicago
 
 # --- Space ---
 @NASA space
@@ -92,3 +105,16 @@ PLyQSN7X0ro2314mKyUiOILaOC2hk6Pc3j physics   # MIT: Walter Lewin lectures
 PLyQSN7X0ro22WeXM2QCKJm2NP_xHpGV89 physics   # MIT: Walter Lewin lectures
 PL5E4E56893588CBA8 physics   # IIT Madras: Classical Physics (V. Balakrishnan)
 PLB368471AD70B8A6B physics   # IIT Madras: Special Topics in Classical Mechanics (P. C. Deshmukh)
+
+# --- Courses: AI research & the maths behind it ---
+PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ ai   # Karpathy: Neural Networks: Zero to Hero
+PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU ai   # Stanford CS229 Machine Learning (Andrew Ng, 2018)
+PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z ai   # Stanford CS224N NLP with Deep Learning
+PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv ai   # Stanford CS231n CNNs for Visual Recognition
+PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ ai   # DeepMind x UCL: Reinforcement Learning (David Silver)
+PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI ai   # MIT 6.S191 Introduction to Deep Learning
+PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k ai   # MIT 18.065 Matrix Methods in Data Analysis & ML (Strang)
+PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi ai   # 3Blue1Brown: Neural networks
+PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM ai   # Stanford CS25 Transformers United
+PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ ai   # Stanford CS336 Language Modeling from Scratch
+PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8 ai   # Stanford CS236 Deep Generative Models

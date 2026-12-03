@@ -23,6 +23,14 @@ const cases = [
   ['DNA replication in bacteria', []],
   ['Kafka and the Metamorphosis', ['systems'], 'systems'],    // a systems-hinted channel still gets it (acceptable)
   ['Commencement 2026 keynote on databases', []],            // excluded words win
+  ['Let\'s build GPT: from scratch, in code, spelled out', ['ai'], 'ai'],
+  ['Stanford CS229: Machine Learning, Lecture 1', ['ai']],
+  ['Attention Is All You Need: the Transformer architecture explained', ['ai']],
+  ['Denoising Diffusion Probabilistic Models: the math', ['ai', 'maths']],
+  ['Mechanistic Interpretability of Large Language Models', ['ai']],
+  ['10 AI tools to boost your productivity', []],            // using AI, not AI research
+  ['Prompt engineering for large language models', []],      // using AI, not AI research
+  ['Lecture 3: Dynamic Programming and Algorithms', ['cs']],
 ];
 for (const [t, want, hint] of cases) assert.deepStrictEqual(cls(t, hint), want, `classify(${JSON.stringify(t)}, ${hint})`);
 
@@ -34,6 +42,8 @@ assert.deepStrictEqual(tp('Introduction to Stream Processing with Apache Flink',
 assert.deepStrictEqual(tp('8.04 Quantum Physics I, Spring 2013', ['physics']), ['physics:quantum']);
 assert.deepStrictEqual(tp('Webb spots a supernova in a distant galaxy', ['space']), ['space:stars', 'space:telescopes']);
 assert.deepStrictEqual(tp('Holiday party', ['physics']), []);
+assert.deepStrictEqual(tp('Attention Is All You Need: the Transformer architecture explained', ['ai']), ['ai:llm']);
+assert.deepStrictEqual(tp('Denoising Diffusion Probabilistic Models: the math', ['ai']), ['ai:generative']);
 for (const s in LH.TOPICS) assert.ok(LH.SUBJ[s], `TOPICS.${s} must be a subject`);
 for (const s in LH.SUBJ) assert.ok(LH.TOPICS[s], `subject ${s} needs TOPICS`);
 
