@@ -42,7 +42,7 @@ async function previous() {
 // The phone's YouTube player hides the playlist menu, so the page shows this list itself.
 // Reuses the previous run's lists and only refetches courses whose size changed;
 // at most MAX_LESSON_FETCHES courses per run so a big first run spreads over a few builds.
-const MAX_LESSON_FETCHES = 300;
+const MAX_LESSON_FETCHES = 1000;
 async function buildLessons(courses, log) {
   let prevL = {};
   if (PREV_URL) {
