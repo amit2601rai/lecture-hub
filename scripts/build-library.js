@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const LH = require('../site/core.js');
-const { buildFromFeeds, manualCourses } = require('./feeds.js');
+const { buildFromFeeds, manualCourses, playlistEntries } = require('./feeds.js');
 
 const SITE = path.join(__dirname, '..', 'site');
 const KEY = process.env.YT_API_KEY;
@@ -36,6 +36,38 @@ async function previous() {
     if (r.ok) return await r.json();
   } catch {}
   return {};
+}
+
+// Lesson lists for every course -> site/lessons.json ({ playlistId: { n, v: [[videoId, title], ...] } }).
+// The phone's YouTube player hides the playlist menu, so the page shows this list itself.
+// Reuses the previous run's lists and only refetches courses whose size changed;
+// at most MAX_LESSON_FETCHES courses per run so a big first run spreads over a few builds.
+const MAX_LESSON_FETCHES = 300;
+async function buildLessons(courses, log) {
+  let prevL = {};
+  if (PREV_URL) {
+    try { const r = await fetch(PREV_URL.replace(/library\.json$/, 'lessons.json'), { cache: 'no-store' }); if (r.ok) prevL = await r.json(); } catch {}
+  }
+  const out = {}, todo = [];
+  for (const c of courses) {
+    const o = prevL[c.id];
+    if (o && o.n === c.n && o.v && o.v.length) out[c.id] = o; else todo.push(c);
+  }
+  const batch = todo.slice(0, MAX_LESSON_FETCHES);   // courses are sorted hand-picked first
+  let ok = 0;
+  await LH.pool(batch, 6, async c => {
+    try {
+      const raw = KEY
+        ? (await LH.pages(yt, 'playlistItems', { part: 'snippet', playlistId: c.id, maxResults: '50' }, 4))
+            .map(it => [it.snippet.resourceId && it.snippet.resourceId.videoId, it.snippet.title])
+        : (await playlistEntries(c.id)).map(e => [e.id, e.title]);
+      const v = raw.filter(([id, t]) => id && t !== 'Private video' && t !== 'Deleted video');
+      if (v.length) { out[c.id] = { n: c.n, v }; ok++; }
+    } catch (e) { /* keep the old list below */ }
+  });
+  for (const c of todo) if (!out[c.id] && prevL[c.id]) out[c.id] = prevL[c.id];   // stale beats nothing
+  log(`Lessons: ${Object.keys(out).length}/${courses.length} courses have lesson lists (${ok} fetched now, ${Math.max(0, todo.length - batch.length)} queued for next runs)`);
+  return out;
 }
 
 (async () => {
@@ -72,5 +104,6 @@ async function previous() {
   const out = (!lib.videos.length && (prev.videos || []).length) ? prev : lib;
   if (out === prev) console.log('::warning::Fetch returned no videos; keeping previous library.');
   fs.writeFileSync(path.join(SITE, 'library.json'), JSON.stringify(out));
+  fs.writeFileSync(path.join(SITE, 'lessons.json'), JSON.stringify(await buildLessons(out.courses || [], log)));
   console.log(`Wrote ${out.videos.length} videos, ${out.courses.length} courses from ${out.channels.length} channels.`);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -111,7 +111,17 @@ main{max-width:1320px;margin:0 auto;padding:14px var(--pad) 70px}
 /* ---------- player ---------- */
 dialog{border:0;background:var(--bg2);color:var(--ink);border-radius:18px;padding:0;width:min(980px,96vw);max-height:94vh;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px var(--line2)}
 dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
-.player{aspect-ratio:16/9;background:#000}
+.player{aspect-ratio:16/9;background:#000;position:sticky;top:0;z-index:2}
+dialog[open]{overflow:auto;overscroll-behavior:contain}
+.lessons{list-style:none;margin:0;padding:0 10px 16px;display:grid;gap:2px}
+.lessons:empty{display:none}
+.lessons .hd{color:var(--mute);font-size:13px;padding:4px 8px 8px}
+.les{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:10px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.35}
+.les:hover{background:var(--line2)}
+.les:focus-visible{outline:2px solid var(--physics)}
+.les b{flex:none;width:2.2em;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.les.on{background:color-mix(in srgb,var(--physics) 18%,transparent)}
+.les.on b{color:var(--ink)}
 .player iframe{width:100%;height:100%;border:0;display:block}
 .dlg{padding:14px 18px 18px;display:flex;gap:12px;align-items:flex-start}
 .dlg h3{margin:0;font:600 18px/1.3 "Space Grotesk",sans-serif}
@@ -175,6 +185,7 @@ dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
     </div>
     <button class="icon x" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <ol class="lessons" id="d-lessons"></ol>
 </dialog>
 
 <script src="core.js"></script>
@@ -287,12 +298,28 @@ function openDlg(x,embed,link,extra){
   $('player').innerHTML=`<iframe src="${embed}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   $('dlg').showModal();
 }
-function openVideo(id){const x=lib.videos.find(v=>v.id===id);if(!x)return;const e=encodeURIComponent(id);
+function openVideo(id){const x=lib.videos.find(v=>v.id===id);if(!x)return;curCourse=null;$('d-lessons').innerHTML='';const e=encodeURIComponent(id);
   openDlg(x,`https://www.youtube.com/embed/${e}?autoplay=1&playsinline=1&rel=0`,`https://www.youtube.com/watch?v=${e}`,`<span>· ${ago(x.at)}</span>`)}
-// Courses play in YouTube's playlist player (its menu lists every lesson).
-function openCourse(id){const x=lib.courses.find(c=>c.id===id);if(!x)return;const e=encodeURIComponent(id);
-  openDlg(x,`https://www.youtube.com/embed/videoseries?list=${e}&playsinline=1&rel=0`,`https://www.youtube.com/playlist?list=${e}`,`<span>· ${x.n||'?'}${x.partial?'+':''} lessons</span>`)}
-function closeDlg(){$('player').innerHTML='';$('dlg').close()}
+// Courses: our own lesson list under the player (the phone player hides YouTube's playlist menu).
+// Lesson lists come from lessons.json, built by GitHub; the last lesson you opened is remembered.
+let LESSONS=null,curCourse=null;
+async function lessonsData(){if(LESSONS)return LESSONS;try{const r=await fetch('lessons.json',{cache:'no-cache'});LESSONS=r.ok?await r.json():{}}catch{LESSONS={}}return LESSONS}
+const pos=LS.get('lh.pos',{});
+function playLesson(i){const L=LESSONS&&LESSONS[curCourse];if(!L||!L.v[i])return;
+  $('player').innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(L.v[i][0])}?list=${encodeURIComponent(curCourse)}&index=${i}&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  for(const b of document.querySelectorAll('#d-lessons .les'))b.classList.toggle('on',+b.dataset.i===i);
+  pos[curCourse]=i;LS.set('lh.pos',pos)}
+async function openCourse(id){const x=lib.courses.find(c=>c.id===id);if(!x)return;const e=encodeURIComponent(id);curCourse=id;
+  openDlg(x,`https://www.youtube.com/embed/videoseries?list=${e}&playsinline=1&rel=0`,`https://www.youtube.com/playlist?list=${e}`,`<span>· ${x.n||'?'}${x.partial?'+':''} lessons</span>`);
+  $('d-lessons').innerHTML='<li class="hd">Loading lessons…</li>';
+  const L=(await lessonsData())[id];
+  if(curCourse!==id||!$('dlg').open)return;
+  if(!L){$('d-lessons').innerHTML='<li class="hd">Lesson list not built yet — it appears after the next GitHub build. Use “Open in YouTube” meanwhile.</li>';return}
+  const more=x.n&&L.v.length<x.n?` · showing first ${L.v.length} of ${x.n}`:'';
+  $('d-lessons').innerHTML=`<li class="hd">Lessons${more}</li>`+L.v.map(([,t],i)=>`<li><button class="les" data-i="${i}"><b>${i+1}</b><span>${esc(t)}</span></button></li>`).join('');
+  const start=Math.min(pos[id]||0,L.v.length-1);playLesson(start);
+  if(start>0)document.querySelector(`#d-lessons .les[data-i="${start}"]`)?.scrollIntoView({block:'center'})}
+function closeDlg(){$('player').innerHTML='';$('d-lessons').innerHTML='';curCourse=null;$('dlg').close()}
 
 // ---------- events ----------
 const top=()=>{if(scrollY>0)scrollTo({top:0})};
@@ -304,6 +331,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='lec'){ui.lec=!ui.lec;saveUI();shown=PAGE;render()}
   else if(b.dataset.v)openVideo(b.dataset.v);
   else if(b.dataset.c)openCourse(b.dataset.c);
+  else if(b.classList.contains('les'))playLesson(+b.dataset.i);
   else if(b.id==='more'){shown+=PAGE;render()}
 });
 $('search-btn').onclick=()=>{

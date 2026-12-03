@@ -182,4 +182,6 @@ async function manualCourses(playlists, log = console.log) {
   return out;
 }
 
-module.exports = { parseFeed, parsePlaylistsPage, buildFromFeeds, manualCourses };
+const playlistEntries = id => feed(`playlist_id=${id}`).then(f => f.entries);
+
+module.exports = { parseFeed, parsePlaylistsPage, buildFromFeeds, manualCourses, playlistEntries };
