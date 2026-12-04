@@ -1,119 +1,162 @@
 # What LectureHub pulls from. One entry per line; '#' starts a comment.
 #
-#   @handle [subject]       a channel, by its handle          e.g.  @mitocw
-#   UCxxxxxxxx [subject]    a channel, by its channel ID      (use if a handle fails to resolve)
-#   PLxxxxxxxx [subject]    a course playlist                 (the part after list= in a playlist link)
+#   @handle [hint]          a channel, by its handle          e.g.  @mitocw
+#   UCxxxxxxxx [hint]       a channel, by its channel ID      (use if a handle fails to resolve)
+#   PLxxxxxxxx [hint]       a course playlist                 (the part after list= in a playlist link)
 #
-# subject (optional) = physics | maths | cs | ai | systems | space
-#   ai      = AI research: foundations, the maths, models, training (not using AI tools)
-#   systems = distributed systems, databases, batch & stream processing
-# Give channels a subject only if they are almost entirely one subject.
+# hint (optional) = a track, or track:area
+#   tracks: physics | space | maths | cs | ai
+#   areas:  physics: mechanics em thermo quantum qinfo relativity particle condensed
+#           space:   cosmology galaxies stars blackholes planets telescopes missions
+#           maths:   logic linalg algebra analysis geometry numbers probability de discrete
+#           cs:      algorithms theory distributed databases streaming os networking languages security
+#           ai:      llm foundations math generative rl vision interp scaling
+#   e.g.  @CMUDatabaseGroup cs:databases     (old "systems" hints still work and mean cs)
+# Give a channel a hint only if it is almost entirely one track (or one area).
 # Every channel's public Playlists tab is also scanned for courses automatically.
 # If a handle can't be resolved, the Action log says so: replace it with the UC… channel ID.
 # Edit this file on GitHub; the site rebuilds automatically.
 
-# --- Universities ---
+# ============================== Channels ==============================
+
+# --- Universities (all tracks) ---
 @mitocw
 @stanford
 @StanfordOnline
 @YaleCourses
 @caltech
 UC640y4UvDAlya_WOj5U4pfA     # NPTEL (IITs/IISc) — ID, because the API can't resolve its old "nptelhrd" name
-@cs50 cs
-@OxfordMathematics maths
-UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
+@QuantaScienceChannel        # Quanta Magazine: physics, maths, CS explainers
 
-# --- Physics research institutes (lecture series, schools, colloquia) ---
+# --- Physics ---
+UC4nHHLhNTc6cf_uS_-3sQgw physics   # Yale Physics Department
 @pioutreach physics          # Perimeter Institute
 @videosfromIAS               # Institute for Advanced Study, Princeton
 @ICTStalks                   # ICTS-TIFR, Bengaluru
 @ICTPchannel                 # ICTP, Trieste
-@CERN physics
-@fermilab physics
-
-# --- Physics: lectures & explainers ---
+@CERN physics:particle
+@fermilab physics:particle
 @sixtysymbols physics        # University of Nottingham physicists
 @SeanCarroll physics         # The Biggest Ideas in the Universe
 @DrPhysicsA physics
 @TheRoyalInstitution
 @PBSSpaceTime
-@harvardcmsa7486 maths                 # Harvard Center of Mathematical Sciences & Applications
 
-# --- Maths: universities, institutes & explainers ---
+# --- Space ---
+@NASA space
+@NASAJPL space
+UCIBaDdAbGlFDeS33shmlD0A space   # European Space Agency
+@ESOobservatory space        # European Southern Observatory
+@SETIInstitute space         # SETI Institute talks
+@scottmanley space
+
+# --- Maths ---
+@OxfordMathematics maths
+@harvardcmsa7486 maths       # Harvard Center of Mathematical Sciences & Applications
 @3blue1brown maths
 @numberphile maths
 @Mathologer maths
 @MichaelPennMath maths
 @ProfessorLeonard maths
+@brightsideofmaths maths     # The Bright Side of Mathematics: full courses
+@njwildberger maths          # N J Wildberger: algebraic topology, foundations
 @IPAMUCLA maths              # Institute for Pure & Applied Mathematics
 @FieldsInstitute maths
 
-# --- Computer science: universities, theory & practice ---
+# --- Computer Science (incl. distributed systems, databases, streaming) ---
+@cs50 cs
 @SimonsInstitute cs          # Simons Institute for the Theory of Computing, Berkeley
 @MITCSAIL cs
 @uwcse cs                    # University of Washington Allen School
 @computerphile cs            # University of Nottingham
-@BenEater cs
+@BenEater cs:os
 @GoogleTechTalks cs
 @GOTO- cs                    # GOTO Conferences
 @InfoQ cs
-@hnasr systems               # Hussein Nasser: databases & backend engineering
-@jonhoo systems              # Jon Gjengset: Rust, concurrency, systems
+@usenix                      # OSDI / NSDI / FAST / ATC talks
+@StrangeLoopConf
+@PapersWeLove
+@CMUDatabaseGroup cs:databases   # Andy Pavlo: 15-445 / 15-721 + database seminar series
+UC_7WrbZTCODu1o_kfUMq88g cs:distributed   # MIT 6.824 Distributed Systems (Robert Morris)
+@hnasr cs:databases          # Hussein Nasser: databases & backend engineering
+@jonhoo cs:languages         # Jon Gjengset: Rust, concurrency, systems
+@FlinkForward cs:streaming   # Apache Flink / stream processing
+@Confluent cs:streaming      # Apache Kafka / event streaming
+@Databricks cs:streaming     # Apache Spark / lakehouse
 
-# --- AI research: foundations, models, the maths ---
-@AndrejKarpathy ai           # Neural Networks: Zero to Hero, nanoGPT
-@umarjamilai ai              # transformers, diffusion, LLMs implemented from scratch
+# --- AI Research: foundations, models, the maths ---
+@AndrejKarpathy ai:llm       # Neural Networks: Zero to Hero, nanoGPT
+@umarjamilai ai:llm          # transformers, diffusion, LLMs implemented from scratch
 @YannicKilcher ai            # paper walkthroughs
 @MachineLearningStreetTalk ai   # long-form interviews with researchers
 @googledeepmind              # DeepMind research talks
 @anthropic-ai                # research talks (product videos are filtered out)
 @alfcnz ai                   # Alfredo Canziani, NYU Deep Learning
 @Eigensteve                  # Steve Brunton: data-driven science, ML maths
-@srush_nlp ai                # Sasha Rush: transformers & LLM internals
-@Mutual_Information ai       # ML maths explained
+@srush_nlp ai:llm            # Sasha Rush: transformers & LLM internals
+@Mutual_Information ai:math  # ML maths explained
+@WelchLabsVideo ai           # Welch Labs: how neural networks work
+@AICoffeeBreak ai            # AI Coffee Break with Letitia: paper explainers
+@StanfordMLSysSeminars ai:scaling   # Stanford MLSys seminar series
 @TTIC_Connect                # Toyota Technological Institute at Chicago
 
-# --- Space ---
-@NASA space
-@NASAJPL space
-UCIBaDdAbGlFDeS33shmlD0A space   # European Space Agency
-@scottmanley space
+# ============================== Courses ==============================
 
-# --- Distributed systems, databases, batch & streaming ---
-@CMUDatabaseGroup systems    # Andy Pavlo: 15-445 / 15-721 + database seminar series
-UC_7WrbZTCODu1o_kfUMq88g systems   # MIT 6.824 Distributed Systems (Robert Morris)
-@usenix                      # OSDI / NSDI / FAST / ATC talks
-@StrangeLoopConf
-@PapersWeLove
-@FlinkForward systems        # Apache Flink / stream processing
-@Confluent systems           # Apache Kafka / event streaming
-@Databricks systems          # Apache Spark / lakehouse
-
-# --- Courses: distributed systems & databases ---
-PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB systems   # MIT 6.824 Distributed Systems, Spring 2020
-PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB systems   # Cambridge Distributed Systems (Martin Kleppmann)
-PLNPUF5QyWU8O0Wd8QDh9KaM1ggsxspJ31 systems   # UC Santa Cruz CSE138 Distributed Systems (Lindsey Kuper)
-PLYp4IGUhNFmw8USiYMJvCUjZe79fvyYge systems   # UC Berkeley CS186 Database Systems
-
-# --- Courses: physics ---
-PLFE3074A4CB751B2B physics   # Yale PHYS 200 Fundamentals of Physics I (R. Shankar)
-PLD07B2225BB40E582 physics   # Yale PHYS 201 Fundamentals of Physics II (R. Shankar)
-PL47F408D36D4CF129 physics   # Stanford: Susskind, The Theoretical Minimum - Classical Mechanics (2011)
-PL189C0DCE90CB6D81 physics   # Stanford: Susskind, Classical Mechanics (2007)
+# --- Physics ---
+PLFE3074A4CB751B2B physics:mechanics   # Yale PHYS 200 Fundamentals of Physics I (R. Shankar)
+PLD07B2225BB40E582 physics:em          # Yale PHYS 201 Fundamentals of Physics II (R. Shankar)
+PL47F408D36D4CF129 physics:mechanics   # Stanford: Susskind, The Theoretical Minimum - Classical Mechanics (2011)
+PL189C0DCE90CB6D81 physics:mechanics   # Stanford: Susskind, Classical Mechanics (2007)
 PLyQSN7X0ro203puVhQsmCj9qhlFQ-As8e physics   # MIT: Walter Lewin lectures
 PLyQSN7X0ro2314mKyUiOILaOC2hk6Pc3j physics   # MIT: Walter Lewin lectures
 PLyQSN7X0ro22WeXM2QCKJm2NP_xHpGV89 physics   # MIT: Walter Lewin lectures
-PL5E4E56893588CBA8 physics   # IIT Madras: Classical Physics (V. Balakrishnan)
-PLB368471AD70B8A6B physics   # IIT Madras: Special Topics in Classical Mechanics (P. C. Deshmukh)
+PL5E4E56893588CBA8 physics:mechanics   # IIT Madras: Classical Physics (V. Balakrishnan)
+PLB368471AD70B8A6B physics:mechanics   # IIT Madras: Special Topics in Classical Mechanics (P. C. Deshmukh)
+PLUl4u3cNGP61-9PEhRognw5vryrSEVLPr physics:quantum      # MIT 8.04 Quantum Physics I (Allan Adams, 2013)
+PLUl4u3cNGP60QlYNsy52fctVBOlk-4lYx physics:quantum      # MIT 8.05 Quantum Physics II (Barton Zwiebach, 2013)
+PLUl4u3cNGP629n_3fX7HmKKgin_rqGzbx physics:relativity   # MIT 8.962 General Relativity (Scott Hughes, 2020)
+PLUl4u3cNGP60gl3fdUTKRrt5t_GPx2sRg physics:thermo       # MIT 8.333 Statistical Mechanics I (Mehran Kardar)
 
-# --- Courses: AI research & the maths behind it ---
-PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ ai   # Karpathy: Neural Networks: Zero to Hero
-PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU ai   # Stanford CS229 Machine Learning (Andrew Ng, 2018)
-PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z ai   # Stanford CS224N NLP with Deep Learning
-PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ ai   # DeepMind x UCL: Reinforcement Learning (David Silver)
-PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI ai   # MIT 6.S191 Introduction to Deep Learning
-PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k ai   # MIT 18.065 Matrix Methods in Data Analysis & ML (Strang)
-PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi ai   # 3Blue1Brown: Neural networks
-PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM ai   # Stanford CS25 Transformers United
-PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ ai   # Stanford CS336 Language Modeling from Scratch
-PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8 ai   # Stanford CS236 Deep Generative Models
+# --- Space ---
+PLUl4u3cNGP61Bf9I0WDDriuDqEnywoxra space:cosmology      # MIT 8.286 The Early Universe (Alan Guth, 2013)
+
+# --- Maths ---
+PLE7DDD91010BC51F8 maths:linalg                         # MIT 18.06 Linear Algebra (Gilbert Strang, 2005)
+PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab maths:linalg         # 3Blue1Brown: Essence of Linear Algebra
+PL590CCC2BC5AF3BC1 maths:analysis                       # MIT 18.01 Single Variable Calculus (2006)
+PL4C4C8A7D06566F38 maths:analysis                       # MIT 18.02 Multivariable Calculus (2007)
+PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr maths:analysis       # 3Blue1Brown: Essence of Calculus
+PL0E754696F72137EC maths:analysis                       # Harvey Mudd: Real Analysis (Francis Su)
+PLEC88901EBADDD980 maths:de                             # MIT 18.03 Differential Equations (Arthur Mattuck)
+PLelIK3uylPMGzHBuR3hLMHrYfMqWWsmx5 maths:algebra        # Harvard Math E-222 Abstract Algebra (Benedict Gross)
+PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo maths:probability    # Harvard Stat 110 Probability (Joe Blitzstein)
+PLB7540DEDD482705B maths:discrete                       # MIT 6.042J Mathematics for Computer Science (2010)
+
+# --- Computer Science ---
+PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY cs:algorithms        # MIT 6.006 Introduction to Algorithms (2020)
+PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp cs:algorithms        # MIT 6.046J Design and Analysis of Algorithms (2015)
+PLUl4u3cNGP61hsJNdULdudlRL493b-XZf cs:algorithms        # MIT 6.851 Advanced Data Structures (Erik Demaine)
+PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY cs:theory            # MIT 18.404J Theory of Computation (Michael Sipser, 2020)
+PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf cs:os                # MIT 6.172 Performance Engineering of Software Systems
+PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh cs:security          # MIT 6.858 Computer Systems Security (2014)
+PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB cs:distributed       # MIT 6.824 Distributed Systems, Spring 2020
+PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB cs:distributed       # Cambridge Distributed Systems (Martin Kleppmann)
+PLNPUF5QyWU8O0Wd8QDh9KaM1ggsxspJ31 cs:distributed       # UC Santa Cruz CSE138 Distributed Systems (Lindsey Kuper)
+PLYp4IGUhNFmw8USiYMJvCUjZe79fvyYge cs:databases         # UC Berkeley CS186 Database Systems
+
+# --- AI Research ---
+PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ ai:llm               # Karpathy: Neural Networks: Zero to Hero
+PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU ai:foundations       # Stanford CS229 Machine Learning (Andrew Ng, 2018)
+PLoROMvodv4rOhcuXMZkNm7j3fVwBBY42z ai:llm               # Stanford CS224N NLP with Deep Learning
+PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM ai:llm               # Stanford CS25 Transformers United
+PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_ ai:llm               # Stanford CS336 Language Modeling from Scratch
+PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8 ai:generative        # Stanford CS236 Deep Generative Models
+PLwRJQ4m4UJjPiJP3691u-qWwPGVKzSlNP ai:generative        # Berkeley CS294-158 Deep Unsupervised Learning
+PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk ai:vision            # Stanford CS231n CNNs for Visual Recognition (2017)
+PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ ai:rl                # DeepMind x UCL: Reinforcement Learning (David Silver)
+PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u ai:rl                # Stanford CS234 Reinforcement Learning (Emma Brunskill)
+PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps ai:rl                # Berkeley CS285 Deep Reinforcement Learning (Sergey Levine)
+PLqYmG7hTraZCDxZ44o4p3N5Anz3lLRVZF ai                   # DeepMind x UCL: Deep Learning Lecture Series 2020
+PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI ai                   # MIT 6.S191 Introduction to Deep Learning
+PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k ai:math              # MIT 18.065 Matrix Methods in Data Analysis & ML (Strang)
+PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi ai:math              # 3Blue1Brown: Neural networks

@@ -171,7 +171,8 @@ async function buildFromFeeds({ handles, prev = {}, log = console.log }) {
 async function manualCourses(playlists, log = console.log) {
   const out = await LH.pool(playlists, 4, async ([id, hint]) => {
     const f = await feed(`playlist_id=${id}`);
-    let s = hint ? [hint] : LH.classify(f.title, '', null);
+    // The hint's track first, plus a second track if the title clearly has one (e.g. 18.065: AI + Maths).
+    let s = hint ? [...new Set([hint.split(':')[0], ...LH.classify(f.title, '', null)])].slice(0, 2) : LH.classify(f.title, '', null);
     if (!s.length) { s = Object.keys(LH.SUBJ); log(`::notice::${f.title}: add a subject after ${id} in channels.txt to file it correctly`); }
     const n = f.entries.length;
     log(`Course: ${f.title} (${n}${n >= 15 ? '+' : ''} videos)`);

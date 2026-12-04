@@ -70,6 +70,60 @@ async function buildLessons(courses, log) {
   return out;
 }
 
+// Area hints and course inheritance, stored as `ht` (extra area tags) on each item.
+//  - a channel hinted `cs:databases` puts its items in that area (when they're in that track);
+//  - a course playlist hinted `ai:llm` puts the course there;
+//  - an upload that is a lesson of a known course inherits the course's tracks (max 2) and areas.
+function enrich(lib, lessons, playlists) {
+  const add = (x, tags) => {
+    const ok = (tags || []).filter(h => h && h.includes(':') && x.s.includes(h.split(':')[0]));
+    if (ok.length) x.ht = [...new Set([...(x.ht || []), ...ok])];
+  };
+  const chHint = new Map((lib.channels || []).filter(r => r.hint && r.hint.includes(':')).map(r => [r.id, r.hint]));
+  const plHint = new Map(playlists.filter(([, h]) => h && h.includes(':')));
+  for (const c of lib.courses) add(c, [c.manual ? plHint.get(c.id) : chHint.get(c.cid)]);
+  for (const v of lib.videos) add(v, [chHint.get(v.cid)]);
+
+  const courseOf = new Map();
+  for (const c of lib.courses) for (const [vid] of (lessons[c.id] && lessons[c.id].v) || []) if (!courseOf.has(vid)) courseOf.set(vid, c);
+  let inherited = 0;
+  for (const v of lib.videos) {
+    const c = courseOf.get(v.id);
+    if (!c) continue;
+    v.s = [...new Set([...c.s, ...v.s])].slice(0, 2);
+    add(v, LH.tagsFor(c));
+    v.co = c.id;
+    inherited++;
+  }
+  console.log(`Enriched: ${inherited} uploads matched to a course`);
+}
+
+// Coverage report: items per track and area, "Other" (no area), and sample titles.
+// Printed to the log and to the run's summary page on GitHub.
+function report(lib) {
+  const lines = ['## LectureHub coverage', ''];
+  for (const s of Object.keys(LH.SUBJ)) {
+    const items = [...lib.videos.map(x => ({ ...x, k: 'v' })), ...lib.courses.map(x => ({ ...x, k: 'c' }))].filter(x => x.s.includes(s));
+    const by = {}, other = [];
+    for (const x of items) {
+      const tags = LH.tagsFor(x).filter(t => t.startsWith(s + ':'));
+      if (!tags.length) other.push(x);
+      for (const t of tags) (by[t] = by[t] || []).push(x);
+    }
+    const nv = items.filter(x => x.k === 'v').length, nc = items.length - nv;
+    lines.push(`### ${LH.SUBJ[s]}: ${nv} videos, ${nc} courses · Other: ${other.length} (${items.length ? Math.round(100 * other.length / items.length) : 0}%)`, '');
+    lines.push('| Area | Items | Examples |', '|---|---:|---|');
+    for (const [k, label] of LH.TOPICS[s]) {
+      const l = by[s + ':' + k] || [];
+      lines.push(`| ${label} | ${l.length} | ${l.slice(0, 3).map(x => x.t.replace(/\|/g, '/').slice(0, 60)).join(' · ')} |`);
+    }
+    lines.push(`| *Other* | ${other.length} | ${other.slice(0, 3).map(x => x.t.replace(/\|/g, '/').slice(0, 60)).join(' · ')} |`, '');
+  }
+  const md = lines.join('\n');
+  console.log(md);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n');
+}
+
 (async () => {
   const txt = fs.readFileSync(path.join(SITE, 'channels.txt'), 'utf8');
   const handles = LH.parseChannels(txt);
@@ -101,9 +155,15 @@ async function buildLessons(courses, log) {
   lib.courses = [...manual, ...lib.courses.filter(c => !c.manual && !manualIds.has(c.id))];
 
   // Don't overwrite a good library with an empty one (e.g. YouTube blocked the runner, bad key).
-  const out = (!lib.videos.length && (prev.videos || []).length) ? prev : lib;
-  if (out === prev) console.log('::warning::Fetch returned no videos; keeping previous library.');
+  const src = (!lib.videos.length && (prev.videos || []).length) ? prev : lib;
+  if (src === prev) console.log('::warning::Fetch returned no videos; keeping previous library.');
+  const out = LH.mergeLibs(src, {});    // normalise onto the five tracks (old 'systems' items -> cs)
+  out.channels = src.channels || [];
+
+  const lessons = await buildLessons(out.courses || [], log);
+  enrich(out, lessons, playlists);
   fs.writeFileSync(path.join(SITE, 'library.json'), JSON.stringify(out));
-  fs.writeFileSync(path.join(SITE, 'lessons.json'), JSON.stringify(await buildLessons(out.courses || [], log)));
+  fs.writeFileSync(path.join(SITE, 'lessons.json'), JSON.stringify(lessons));
   console.log(`Wrote ${out.videos.length} videos, ${out.courses.length} courses from ${out.channels.length} channels.`);
+  report(out);
 })().catch(e => { console.error(e); process.exit(1); });
