@@ -32,7 +32,7 @@
       ['quantum', 'Quantum Mechanics', ['quantum mechanics', 'quantum physics', 'quantum', 'schrödinger', 'schrodinger', 'wave function', 'uncertainty principle', 'spin', 'hydrogen atom', 'path integral', 'path integrals', '8 04', '8 05', '8 06']],
       ['qinfo', 'Quantum Information', ['qubit', 'qubits', 'entanglement', 'quantum computing', 'quantum computer', 'quantum computers', 'quantum information', 'quantum algorithms', 'teleportation', 'decoherence', 'quantum error correction', 'bell']],
       ['relativity', 'Relativity & Gravitation', ['relativity', 'spacetime', 'lorentz', 'einstein', 'gravitation', 'gravity', 'gravitational waves', 'general relativity', 'special relativity', 'curved spacetime']],
-      ['particle', 'Particles & Fields', ['particle physics', 'particles', 'higgs', 'neutrino', 'neutrinos', 'muon', 'quark', 'quarks', 'collider', 'lhc', 'standard model', 'field theory', 'quantum field theory', 'qft', 'string theory', 'gauge theory', 'antimatter', 'nuclear physics']],
+      ['particle', 'Particles & Fields', ['atom', 'atoms', 'atomic', 'nucleus', 'nuclei', 'element', 'elements', 'periodic table', 'radioactive', 'radioactivity', 'fission', 'isotopes', 'particle physics', 'particles', 'higgs', 'neutrino', 'neutrinos', 'muon', 'quark', 'quarks', 'collider', 'lhc', 'standard model', 'field theory', 'quantum field theory', 'qft', 'string theory', 'gauge theory', 'antimatter', 'nuclear physics']],
       ['condensed', 'Condensed Matter', ['condensed matter', 'superconductivity', 'superconductor', 'superconductors', 'solid state', 'phases of matter', 'topological', 'materials', 'crystal', 'crystals', 'semiconductors', 'magnets']],
     ],
     space: [
@@ -40,16 +40,16 @@
       ['galaxies', 'Galaxies', ['galaxy', 'galaxies', 'milky way', 'andromeda', 'large scale structure', 'quasar', 'quasars', 'agn', 'cosmic web', 'galaxy clusters']],
       ['stars', 'Stars', ['star', 'stars', 'stellar', 'supernova', 'supernovae', 'neutron star', 'neutron stars', 'pulsar', 'pulsars', 'white dwarf', 'nebula', 'sun', 'solar', 'nucleosynthesis', 'magnetar']],
       ['blackholes', 'Black Holes & Grav. Waves', ['black hole', 'black holes', 'event horizon', 'hawking', 'gravitational waves', 'gravitational wave', 'ligo', 'sagittarius a', 'singularity', 'wormhole', 'wormholes']],
-      ['planets', 'Planets & Solar System', ['planet', 'planets', 'exoplanet', 'exoplanets', 'mars', 'jupiter', 'saturn', 'moon', 'moons', 'solar system', 'venus', 'mercury', 'pluto', 'europa', 'titan', 'asteroid', 'asteroids', 'comet', 'comets', 'earth']],
-      ['telescopes', 'Telescopes & Instruments', ['telescope', 'telescopes', 'webb', 'jwst', 'hubble', 'observatory', 'euclid', 'rubin', 'alma', 'spectroscopy', 'radio astronomy', 'interferometry']],
+      ['planets', 'Planets & Solar System', ['seti', 'alien', 'aliens', 'astrobiology', 'technosignatures', 'habitable', 'life on', 'planet', 'planets', 'exoplanet', 'exoplanets', 'mars', 'jupiter', 'saturn', 'moon', 'moons', 'solar system', 'venus', 'mercury', 'pluto', 'europa', 'titan', 'asteroid', 'asteroids', 'comet', 'comets', 'earth']],
+      ['telescopes', 'Telescopes & Instruments', ['gaia', 'survey', 'data release', 'detector', 'instrument', 'spectrograph', 'telescope', 'telescopes', 'webb', 'jwst', 'hubble', 'observatory', 'euclid', 'rubin', 'alma', 'spectroscopy', 'radio astronomy', 'interferometry']],
       ['missions', 'Missions & Spaceflight', ['launch', 'rocket', 'rockets', 'spacecraft', 'astronaut', 'astronauts', 'artemis', 'iss', 'space station', 'mission', 'missions', 'orbit', 'orbital mechanics', 'starship', 'landing', 'lander', 'rover', 'propulsion', 'spaceflight']],
     ],
     maths: [
-      ['logic', 'Logic, Sets & Proof', ['logic', 'set theory', 'sets', 'proof', 'proofs', 'gödel', 'godel', 'incompleteness', 'axiom', 'axioms', 'foundations of mathematics', 'infinity', 'cardinality', 'induction', 'proof techniques']],
+      ['logic', 'Logic, Sets & Proof', ['lean', 'theorem proving', 'formal verification', 'paradox', 'paradoxes', 'logic', 'set theory', 'sets', 'proof', 'proofs', 'gödel', 'godel', 'incompleteness', 'axiom', 'axioms', 'foundations of mathematics', 'infinity', 'cardinality', 'induction', 'proof techniques']],
       ['linalg', 'Linear Algebra', ['linear algebra', 'matrix', 'matrices', 'eigenvalues', 'eigenvectors', 'eigenvalue', 'vector space', 'vector spaces', 'determinant', 'determinants', 'svd', 'linear transformation', 'linear transformations', '18 06', '18 065']],
-      ['algebra', 'Abstract Algebra', ['abstract algebra', 'group theory', 'groups', 'rings', 'fields', 'galois', 'representation theory', 'category theory', 'homomorphism', 'algebraic structures']],
-      ['analysis', 'Calculus & Analysis', ['calculus', 'analysis', 'real analysis', 'complex analysis', 'functional analysis', 'measure theory', 'integral', 'integrals', 'integration', 'derivative', 'derivatives', 'limits', 'series', 'fourier', 'multivariable', '18 01', '18 02']],
-      ['geometry', 'Geometry & Topology', ['geometry', 'topology', 'differential geometry', 'algebraic topology', 'homology', 'manifold', 'manifolds', 'knot', 'knots', 'curvature', 'surfaces']],
+      ['algebra', 'Abstract Algebra', ['polynomial', 'polynomials', 'symmetry', 'symmetries', 'lie group', 'lie groups', 'abstract algebra', 'group theory', 'groups', 'rings', 'fields', 'galois', 'representation theory', 'category theory', 'homomorphism', 'algebraic structures']],
+      ['analysis', 'Calculus & Analysis', ['ramanujan', 'function', 'functions', 'sequence', 'sequences', 'convergence', 'pi', 'exponential', 'logarithm', 'trigonometry', 'calculus', 'analysis', 'real analysis', 'complex analysis', 'functional analysis', 'measure theory', 'integral', 'integrals', 'integration', 'derivative', 'derivatives', 'limits', 'series', 'fourier', 'multivariable', '18 01', '18 02']],
+      ['geometry', 'Geometry & Topology', ['shape', 'shapes', 'triangle', 'triangles', 'circle', 'circles', 'polyhedra', 'tiling', 'tilings', 'dimension', 'dimensions', 'geometry', 'topology', 'differential geometry', 'algebraic topology', 'homology', 'manifold', 'manifolds', 'knot', 'knots', 'curvature', 'surfaces']],
       ['numbers', 'Number Theory', ['number theory', 'prime', 'primes', 'riemann', 'riemann hypothesis', 'zeta', 'modular', 'diophantine', 'integers', 'fermat', 'elliptic curves']],
       ['probability', 'Probability & Statistics', ['probability', 'statistics', 'random', 'randomness', 'stochastic', 'bayesian', 'markov', 'random variables', 'distributions', 'stat 110']],
       ['de', 'Differential Equations', ['differential equations', 'differential equation', 'ode', 'odes', 'pde', 'pdes', 'dynamical systems', 'chaos', '18 03']],
@@ -57,18 +57,18 @@
     ],
     cs: [
       ['algorithms', 'Algorithms & Data Structures', ['algorithm', 'algorithms', 'data structures', 'data structure', 'sorting', 'dynamic programming', 'graph algorithms', 'hash', 'hashing', 'heaps', 'shortest path', 'greedy', '6 006', '6 046', '6 851']],
-      ['theory', 'Theory of Computation', ['theory of computation', 'complexity theory', 'computational complexity', 'automata', 'turing', 'computability', 'p vs np', 'np', 'quantum computing', 'lower bounds', 'lambda calculus', '18 404']],
+      ['theory', 'Theory of Computation', ['complexity', 'hardness', 'proof complexity', 'np hard', 'np complete', 'approximation', 'randomized', 'circuit lower bounds', 'pseudorandomness', 'theory of computation', 'complexity theory', 'computational complexity', 'automata', 'turing', 'computability', 'p vs np', 'np', 'quantum computing', 'lower bounds', 'lambda calculus', '18 404']],
       ['distributed', 'Distributed Systems', ['distributed systems', 'distributed system', 'distributed', 'consensus', 'raft', 'paxos', 'replication', 'linearizability', 'consistency', 'crdt', 'crdts', 'spanner', 'zookeeper', 'etcd', 'byzantine', 'quorum', 'quorums', 'fault tolerance', 'clocks', 'two generals', '6 824', '6 5840']],
       ['databases', 'Databases & Storage', ['database', 'databases', 'dbms', 'sql', 'nosql', 'postgres', 'postgresql', 'mysql', 'sqlite', 'query', 'queries', 'transactions', 'index', 'indexes', 'b tree', 'lsm tree', 'storage engine', 'storage engines', 'mvcc', 'concurrency control', 'rocksdb', 'innodb', 'myrocks', 'vitess', 'olap', 'oltp', 'duckdb', 'clickhouse', 'buffer pool', 'buffer pools', 'join', 'joins', 'recovery', 'logging', 'storage', 'file system', 'file systems', 'ssd', 'ssds', 'disk', 'caching', '15 445', '15 721']],
       ['streaming', 'Streaming & Big Data', ['stream processing', 'streaming', 'streams', 'kafka', 'flink', 'event streaming', 'pulsar', 'real time', 'cdc', 'change data capture', 'event driven', 'batch', 'batch processing', 'spark', 'pyspark', 'hadoop', 'mapreduce', 'map reduce', 'big data', 'data warehouse', 'lakehouse', 'data lake', 'parquet', 'iceberg', 'delta lake', 'bigquery', 'snowflake', 'data engineering', 'data pipeline', 'data pipelines', 'etl', 'pinot', 'druid']],
       ['os', 'OS & Architecture', ['computer architecture', 'operating systems', 'operating system', 'cpu', 'gpu', 'gpus', 'hardware', 'kernel', 'linux', 'processor', 'transistor', 'transistors', 'breadboard', 'memory', 'concurrency', 'threads', 'performance engineering', '6 172', '6 004']],
       ['networking', 'Networking', ['networking', 'network', 'networks', 'internet', 'tcp', 'http', 'protocol', 'protocols', 'dns', 'routing']],
       ['languages', 'Languages & Compilers', ['programming languages', 'programming language', 'compiler', 'compilers', 'type systems', 'type system', 'types', 'haskell', 'rust', 'python', 'java', 'cpp', 'javascript', 'functional programming', 'interpreters', 'interpreter', 'programming']],
-      ['security', 'Security & Cryptography', ['security', 'cryptography', 'encryption', 'crypto', 'privacy', 'attack', 'attacks', 'hacking', 'vulnerability', 'vulnerabilities', '6 858']],
+      ['security', 'Security & Cryptography', ['hack', 'hacked', 'password', 'passwords', 'malware', 'exploit', 'security', 'cryptography', 'encryption', 'crypto', 'privacy', 'attack', 'attacks', 'hacking', 'vulnerability', 'vulnerabilities', '6 858']],
     ],
     ai: [
       ['llm', 'Transformers & LLMs', ['transformer', 'transformers', 'attention', 'self attention', 'llm', 'llms', 'language model', 'language models', 'language modeling', 'gpt', 'bert', 'tokenization', 'tokenizer', 'pretraining', 'fine tuning', 'rlhf', 'in context learning', 'mixture of experts', 'moe', 'nanogpt', 'cs224n', 'cs336', 'cs25']],
-      ['foundations', 'Learning Theory & Classical ML', ['learning theory', 'statistical learning', 'generalization', 'vc dimension', 'pac', 'kernel methods', 'svm', 'support vector', 'decision trees', 'random forests', 'boosting', 'bias variance', 'double descent', 'scaling laws', 'theory of deep learning', 'information theory', 'cs229', 'machine learning', 'bayesian']],
+      ['foundations', 'Learning Theory & Classical ML', ['feature learning', 'infinite width', 'neural tangent', 'kernel regime', 'learning dynamics', 'sample complexity', 'learning theory', 'statistical learning', 'generalization', 'vc dimension', 'pac', 'kernel methods', 'svm', 'support vector', 'decision trees', 'random forests', 'boosting', 'bias variance', 'double descent', 'scaling laws', 'theory of deep learning', 'information theory', 'cs229', 'machine learning', 'bayesian']],
       ['math', 'Math for ML', ['linear algebra', 'matrix', 'matrices', 'probability', 'optimization', 'convex', 'gradient', 'gradients', 'gradient descent', 'sgd', 'adam', 'backpropagation', 'backprop', 'calculus', 'variational', 'variational inference', 'gaussian processes', 'svd', 'micrograd', '18 065']],
       ['generative', 'Generative Models', ['diffusion', 'denoising', 'generative', 'gan', 'gans', 'vae', 'vaes', 'autoencoder', 'autoencoders', 'normalizing flows', 'flow matching', 'score based', 'energy based', 'cs236']],
       ['rl', 'Reinforcement Learning', ['reinforcement learning', 'rl', 'policy gradient', 'q learning', 'markov decision', 'mdp', 'mdps', 'bandits', 'alphago', 'alphazero', 'muzero', 'cs234', 'cs285']],
@@ -92,6 +92,21 @@
     const out = topicsFor(x.t, x.s);
     for (const h of x.ht || []) if (!out.includes(h) && (x.s || []).includes(h.split(':')[0])) out.push(h);
     return out;
+  }
+
+  // When a title names no area, look at the start of the description (course name, abstract).
+  // Stored as `ht` so the page doesn't need descriptions. At most 2 areas per track.
+  function descTags(title, desc, subjects) {
+    if (!desc || topicsFor(title, subjects).length) return [];
+    const all = topicsFor(String(desc).slice(0, 400), subjects), out = [];
+    for (const s of subjects) out.push(...all.filter(t => t.startsWith(s + ':')).slice(0, 2));
+    return out;
+  }
+  function withDesc(x, desc) {
+    if (!x) return x;
+    const ht = descTags(x.t, desc, x.s);
+    if (ht.length) x.ht = [...new Set([...(x.ht || []), ...ht])];
+    return x;
   }
 
   // Bring items from older libraries onto the current tracks ('systems' -> 'cs'), max 2 tracks.
@@ -239,14 +254,14 @@
       const items = await yt('playlistItems', { part: 'snippet', playlistId: r.up, maxResults: '50' }).then(j => j.items || []).catch(() => []);
       for (const it of items) {
         const s = classify(it.snippet.title, it.snippet.description, r.hint);
-        if (s.length) { const v = toVideo(it, s, r.title, r.id); if (v) vids.push(v); }
+        if (s.length) { const v = withDesc(toVideo(it, s, r.title, r.id), it.snippet.description); if (v) vids.push(v); }
       }
       const pls = await yt('playlists', { part: 'snippet,contentDetails', channelId: r.id, maxResults: '50' }).then(j => j.items || []).catch(() => []);
       for (const p of pls) {
         const n = p.contentDetails?.itemCount || 0;
         if (n < 3) continue;
         const s = classify(p.snippet.title, p.snippet.description, r.hint);
-        if (s.length) crs.push({ id: p.id, t: p.snippet.title, ch: r.title, cid: r.id, n, th: p.snippet.thumbnails?.medium?.url || '', s });
+        if (s.length) crs.push(withDesc({ id: p.id, t: p.snippet.title, ch: r.title, cid: r.id, n, th: p.snippet.thumbnails?.medium?.url || '', s }, p.snippet.description));
       }
       log(`Fetched ${++done}/${refs.length} channels…`);
       return [vids, crs];
@@ -263,6 +278,6 @@
     return out;
   }
 
-  const LH = { SUBJ, TOPICS, topicsFor, tagsFor, normalize, formatOf, parseHint, classify, isLecture, parseChannels, parsePlaylists, toVideo, pool, pages, mergeLibs, subscriptionRefs, buildLibrary };
+  const LH = { SUBJ, TOPICS, topicsFor, tagsFor, withDesc, normalize, formatOf, parseHint, classify, isLecture, parseChannels, parsePlaylists, toVideo, pool, pages, mergeLibs, subscriptionRefs, buildLibrary };
   if (typeof module === 'object' && module.exports) module.exports = LH; else root.LH = LH;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

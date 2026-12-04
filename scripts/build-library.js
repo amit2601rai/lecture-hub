@@ -115,9 +115,9 @@ function report(lib) {
     lines.push('| Area | Items | Examples |', '|---|---:|---|');
     for (const [k, label] of LH.TOPICS[s]) {
       const l = by[s + ':' + k] || [];
-      lines.push(`| ${label} | ${l.length} | ${l.slice(0, 3).map(x => x.t.replace(/\|/g, '/').slice(0, 60)).join(' · ')} |`);
+      lines.push(`| ${label} | ${l.length} | ${l.slice(0, 3).map(x => x.t.replace(/[|\r\n]+/g, '/').slice(0, 60)).join(' · ')} |`);
     }
-    lines.push(`| *Other* | ${other.length} | ${other.slice(0, 3).map(x => x.t.replace(/\|/g, '/').slice(0, 60)).join(' · ')} |`, '');
+    lines.push(`| *Other* | ${other.length} | ${other.slice(0, 3).map(x => x.t.replace(/[|\r\n]+/g, '/').slice(0, 60)).join(' · ')} |`, '');
   }
   const md = lines.join('\n');
   console.log(md);

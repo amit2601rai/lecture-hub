@@ -148,7 +148,7 @@ async function buildFromFeeds({ handles, prev = {}, log = console.log }) {
     const vids = [];
     for (const e of f.entries) {
       const s = LH.classify(e.title, e.description, r.hint);
-      if (s.length) { const v = LH.toVideo(asItem(e), s, r.title, r.id); if (v) vids.push(v); }
+      if (s.length) { const v = LH.withDesc(LH.toVideo(asItem(e), s, r.title, r.id), e.description); if (v) vids.push(v); }
     }
     const skipped = f.entries.filter(e => !vids.some(v => v.id === e.id)).slice(0, 4).map(e => e.title);
     const crs = await discoverCourses(r, log).catch(e => { log(`::notice::${r.title}: playlists tab unreadable (${e.message})`); return []; });
