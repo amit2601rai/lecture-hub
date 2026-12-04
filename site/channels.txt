@@ -95,7 +95,7 @@ UC_7WrbZTCODu1o_kfUMq88g cs:distributed   # MIT 6.824 Distributed Systems (Rober
 @Eigensteve                  # Steve Brunton: data-driven science, ML maths
 @srush_nlp ai:llm            # Sasha Rush: transformers & LLM internals
 @Mutual_Information ai:math  # ML maths explained
-@WelchLabsVideo ai           # Welch Labs: how neural networks work
+@welchlabs ai                # Welch Labs: how neural networks work
 @AICoffeeBreak ai            # AI Coffee Break with Letitia: paper explainers
 @StanfordMLSysSeminars ai:scaling   # Stanford MLSys seminar series
 @TTIC_Connect                # Toyota Technological Institute at Chicago
