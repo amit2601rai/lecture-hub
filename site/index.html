@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LectureHub">
+<meta name="apple-mobile-web-app-title" content="Learning Hub">
 <meta name="theme-color" content="#0b0d17">
-<title>LectureHub</title>
+<title>Learning Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet, serious study room — dark, calm, content first.
-   IDEA: a university course catalogue on a phone: five departments, each with its areas.
+   IDEA: a university course catalogue on a phone: departments with areas; videos and your own articles side by side.
    PICTURE: lecture thumbnails do the talking; courses look like stacked decks with progress.
    COLOUR: deep ink ground; each track owns one colour (physics blue, space violet, maths amber, CS green, AI pink).
    TYPE / LAYOUT: Space Grotesk headings + Inter body; sticky track/area rows, bottom tab bar on phones. */
 :root{
   --bg:#0b0d17;--bg2:#10131f;--panel:#151929;--panel2:#1b2033;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
   --ink:#eceefe;--mute:#8d92b0;--dim:#5f6483;--acc:#8ea6ff;
-  --physics:#6b95ff;--space:#c98bff;--maths:#f7b042;--cs:#3fd69a;--ai:#ff6fae;--all:#8ea6ff;
+  --physics:#6b95ff;--space:#c98bff;--maths:#f7b042;--cs:#3fd69a;--ai:#ff6fae;--growth:#4cc9e6;--all:#8ea6ff;
   --r:14px;--pad:max(4vw,16px);--tab:64px;
 }
 *{box-sizing:border-box;min-width:0}
@@ -104,12 +104,64 @@ h3.sec span{color:var(--mute);font:500 13px Inter,sans-serif}
 .sk .t,.sk .m{height:12px;border-radius:6px;background:var(--panel);margin-top:12px;width:85%}.sk .m{width:50%}
 @keyframes sh{to{background-position:-200% 0}}
 
+/* ---------- articles ---------- */
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:30px}
+.acard{position:relative;display:flex;flex-direction:column;gap:5px;padding:14px 16px 15px 19px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);color:var(--ink);overflow:hidden}
+.acard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.acard:hover{border-color:var(--line2);background:var(--panel2)}
+.acard .k{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 80%,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard .at{font:600 16px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.acard p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acard .am{font-size:12.5px;color:var(--dim);display:flex;gap:6px}
+.acard .am .go{color:color-mix(in srgb,var(--c) 75%,#fff);font-weight:600}
+.acard .prog{border-radius:0}
+
+/* ---------- reader ---------- */
+.reader{max-width:760px;margin:0 auto}
+.rcrumb{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:2px 0 8px;font-size:13px;min-height:36px}
+.rcrumb a{color:color-mix(in srgb,var(--c) 75%,#fff);font-weight:600}
+.rcrumb span{color:var(--dim)}
+.prose{font-size:16px;line-height:1.7;color:#d6d9ee;overflow-wrap:break-word}
+.prose h1,.prose h2,.prose h3,.prose h4,.prose h5{font-family:"Space Grotesk",sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-.01em;scroll-margin-top:96px}
+.prose h1{font-size:28px;margin:6px 0 18px}
+.prose h2{font-size:22px;margin:38px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.prose h3{font-size:18px;margin:28px 0 10px}
+.prose h4,.prose h5{font-size:16px;margin:22px 0 8px}
+.prose p,.prose ul,.prose ol{margin:0 0 14px}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose li{margin:4px 0}
+.prose li>ul,.prose li>ol{margin:4px 0 0}
+.prose a{color:color-mix(in srgb,var(--c) 70%,#fff);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 40%,transparent);text-underline-offset:3px}
+.prose strong{color:var(--ink)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.prose blockquote{margin:0 0 14px;padding:8px 16px;border-left:3px solid var(--c);background:var(--bg2);border-radius:0 10px 10px 0;color:var(--mute)}
+.prose blockquote p:last-child{margin:0}
+.prose code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel2);padding:2px 6px;border-radius:6px}
+.prose pre{background:#0d1117;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}
+.prose pre code{background:none;padding:0;font-size:13px;white-space:pre}
+.prose .hljs{background:none;padding:0}
+.prose .tw{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:12px}
+.prose table{border-collapse:collapse;font-size:14px;line-height:1.5;min-width:100%}
+.prose th,.prose td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{background:var(--bg2);color:var(--ink);font-weight:600;white-space:nowrap}
+.prose tr:last-child td{border-bottom:0}
+.prose img{max-width:100%;height:auto;border-radius:10px;background:#fff;display:block;margin:6px 0}
+.prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
+.prose details{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px}
+.prose summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px;display:list-item}
+.prose details[open] summary{margin-bottom:8px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.pn a{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.35}
+.pn a:hover{background:var(--panel2)}
+.pn a span{display:block;color:var(--mute);font-weight:500;font-size:12px;margin-bottom:3px}
+.pn .nx{text-align:right;grid-column:2}
+
 /* ---------- settings ---------- */
 .set{max-width:640px;display:grid;gap:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .box h3{margin:0 0 4px;font:600 16px "Space Grotesk",sans-serif}
 .box p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin:14px 0}
 .stats div{background:var(--bg2);border-radius:11px;padding:12px}
 .stats b{display:block;font:700 22px "Space Grotesk",sans-serif}
 .stats span{color:var(--mute);font-size:12.5px}
@@ -120,7 +172,7 @@ h3.sec span{color:var(--mute);font:500 13px Inter,sans-serif}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* ---------- bottom tab bar (phones) ---------- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;grid-template-columns:repeat(4,1fr);
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;grid-template-columns:repeat(5,1fr);
   background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid var(--line);padding:6px env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--dim);font-size:11px;font-weight:600;min-height:50px;justify-content:center}
@@ -169,16 +221,20 @@ dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
   .crumb h2{font-size:17px}main{padding-top:10px}
   dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:96vh}
   .bars div{grid-template-columns:7.5em 1fr 3em}
+  .alist{grid-template-columns:1fr;gap:10px}
+  .prose{font-size:15.5px}.prose h1{font-size:24px}.prose h2{font-size:20px}
+  .prose pre{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0;border-left:0;border-right:0}
 }
 </style>
 </head>
 <body>
 <header class="hd">
   <div class="bar1">
-    <a class="brand" href="#browse" aria-label="LectureHub home"><span class="mark" aria-hidden="true"></span><span>LectureHub</span></a>
+    <a class="brand" href="#browse" aria-label="Learning Hub home"><span class="mark" aria-hidden="true"></span><span>Learning Hub</span></a>
     <nav class="seg desk" aria-label="Sections">
-      <a href="#browse" data-nav="browse">Browse</a>
+      <a href="#browse" data-nav="browse">Videos</a>
       <a href="#courses" data-nav="courses">Courses</a>
+      <a href="#articles" data-nav="articles">Articles</a>
       <a href="#continue" data-nav="continue">Continue</a>
     </nav>
     <a class="icon desk" href="#search" data-nav="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -192,6 +248,7 @@ dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
 <main>
   <div class="crumb" id="crumb"></div>
   <section id="v-list"></section>
+  <section id="v-read" hidden></section>
   <section id="v-settings" class="set" hidden>
     <div class="box">
       <h3>Your library</h3>
@@ -210,8 +267,9 @@ dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
 </main>
 
 <nav class="tabbar" aria-label="Sections">
-  <a href="#browse" data-nav="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Browse</a>
+  <a href="#browse" data-nav="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Videos</a>
   <a href="#courses" data-nav="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M6 4h12"/><rect x="3" y="10" width="18" height="11" rx="2.5"/><path d="m10.5 13.5 4 2-4 2z" fill="currentColor"/></svg>Courses</a>
+  <a href="#articles" data-nav="articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Articles</a>
   <a href="#continue" data-nav="continue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Continue</a>
   <a href="#search" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
 </nav>
@@ -230,12 +288,14 @@ dialog::backdrop{background:rgba(4,5,12,.78);backdrop-filter:blur(4px)}
 </dialog>
 
 <script src="core.js"></script>
+<script src="notes.js"></script>
 <script>
 {
 const SUBJ=LH.SUBJ, TOPICS=LH.TOPICS, TRACKS=Object.keys(SUBJ);
-const SHORT={physics:'Physics',space:'Space',maths:'Maths',cs:'CS',ai:'AI Research'};
+const SHORT={physics:'Physics',space:'Space',maths:'Maths',cs:'CS',ai:'AI Research',growth:'Growth'};
+const ATR=Object.assign({},SUBJ,{growth:'Career & Growth'});   // article tracks: the video tracks + Career & Growth
 const LABEL={};for(const s in TOPICS)for(const[k,l]of TOPICS[s])LABEL[s+':'+k]=l;
-const VIEWS=['browse','courses','continue','search','settings'];
+const VIEWS=['browse','courses','articles','continue','search','settings'];
 const PAGE=60,STALE=3*3600e3;
 
 // ---------- storage (this device only) ----------
@@ -244,7 +304,9 @@ let lib=LH.mergeLibs(LS.get('lh.lib',{videos:[],courses:[],channels:[],at:0}),{}
 let ui=Object.assign({fmt:'all',last:'#browse'},LS.get('lh.ui3',{}));
 const pos=LS.get('lh.pos',{});            // course -> last lesson index
 const done=LS.get('lh.done',{});          // course -> [lesson indices opened]
-let hist=LS.get('lh.hist',[]);            // [{k:'c'|'v', id, at}] newest first
+let hist=LS.get('lh.hist',[]);            // [{k:'c'|'v'|'a', id, at}] newest first
+const READ=LS.get('lh.read',{});          // article -> {y: scroll fraction, at}
+let ART=LS.get('lh.art',{at:0,articles:[]}),artLoaded=false;
 let busy=false,shown=PAGE,loaded=!!lib.at,LESSONS=null,curCourse=null;
 
 const $=id=>document.getElementById(id);
@@ -260,10 +322,14 @@ function prep(){
 prep();
 
 // ---------- routing: #view[/track[/area]] ----------
+const dec=x=>{try{return decodeURIComponent(x)}catch{return x}};
 function route(){
-  let [v,s,a]=(location.hash||ui.last||'#browse').slice(1).split('/');
+  const h=location.hash||ui.last||'#browse';
+  if(h.startsWith('#read/')){const [id,an]=h.slice(6).split('@');return{v:'read',s:'all',a:null,id:dec(id),an:an?dec(an):null}}
+  let [v,s,a]=h.slice(1).split('/');
   if(v==='latest')v='browse';
   if(!VIEWS.includes(v))v='browse';
+  if(v==='articles'){if(!ATR[s])s='all',a=null;return{v,s,a:s!=='all'&&/^[a-z0-9-]+$/.test(a||'')?a:null}}
   if(!SUBJ[s])s='all',a=null;
   if(a&&a!=='other'&&!LABEL[s+':'+a])a=null;
   return{v,s,a:a||null};
@@ -277,10 +343,14 @@ async function loadRemote(){
     if(r.ok){const remote=await r.json();if((remote.at||0)>(lib.at||0)){const ch=remote.channels||[];lib=LH.mergeLibs(remote,lib);lib.channels=ch;prep();LS.set('lh.lib',lib)}}}catch{}
   loaded=true;
 }
+async function loadArticles(){
+  try{const r=await fetch('articles.json',{cache:'no-store'});if(r.ok){const a=await r.json();if(a&&Array.isArray(a.articles)){ART=a;LS.set('lh.art',a)}}}catch{}
+  artLoaded=true;
+}
 async function lessonsData(){if(LESSONS)return LESSONS;try{const r=await fetch('lessons.json',{cache:'no-cache'});LESSONS=r.ok?await r.json():{}}catch{LESSONS={}}return LESSONS}
 async function refresh(){
   if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Checking…';
-  try{await loadRemote();LESSONS=null;render()}finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='Check for updates'}
+  try{await Promise.all([loadRemote(),loadArticles()]);LESSONS=null;render()}finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='Check for updates'}
 }
 
 // ---------- filtering ----------
@@ -318,14 +388,18 @@ const empty=(t,m)=>`<div class="empty"><b>${t}</b>${m}</div>`;
 
 // ---------- rendering ----------
 function render(){
-  const r=route();ui.last=href(r.v,r.s,r.a);saveUI();
-  for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===r.v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  const settings=r.v==='settings',search=r.v==='search',cont=r.v==='continue';
-  $('v-settings').hidden=!settings;$('v-list').hidden=settings;$('crumb').hidden=settings;
+  const r=route();ui.last=r.v==='read'?location.hash:href(r.v,r.s,r.a);saveUI();
+  const nav=r.v==='read'?'articles':r.v;
+  for(const a of document.querySelectorAll('[data-nav]'))a.dataset.nav===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  const settings=r.v==='settings',search=r.v==='search',cont=r.v==='continue',read=r.v==='read';
+  $('v-settings').hidden=!settings;$('v-list').hidden=settings||read;$('crumb').hidden=settings||read;$('v-read').hidden=!read;
+  if(!read)$('v-read').dataset.id='';
   $('searchrow').hidden=!search;
-  $('tracks').hidden=settings||cont;
+  $('tracks').hidden=settings||cont||read;
   if(settings){$('areas').hidden=true;return renderSettings()}
   if(cont){$('areas').hidden=true;return renderContinue()}
+  if(read){$('areas').hidden=true;return renderRead(r)}
+  if(r.v==='articles')return renderArticles(r);
 
   // tracks
   $('tracks').innerHTML=[['all','All'],...TRACKS.map(s=>[s,SHORT[s]])].map(([s,l])=>
@@ -358,9 +432,12 @@ function render(){
   if(!loaded&&!lib.at){$('v-list').innerHTML=skeleton();return}
 
   if(r.v==='search'){
-    if(!q){$('v-list').innerHTML=empty('Search everything','Courses, lectures and channels across all five tracks.');return}
+    if(!q){$('v-list').innerHTML=empty('Search everything','Courses, lectures, channels and your articles.');return}
     const cset=new Set(lib.courses),cs=list.filter(x=>cset.has(x)),vs=list.filter(x=>!cset.has(x));
+    const as=ART.articles.filter(x=>(r.s==='all'||x.s===r.s)&&(x.t+' '+x.al+' '+(x.g||'')+' '+(x.x||'')).toLowerCase().includes(q));
+    $('crumb').querySelector('span').textContent=`${n(list.length+as.length)} result${list.length+as.length===1?'':'s'}`;
     $('v-list').innerHTML=(cs.length?`<h3 class="sec">Courses<span>${n(cs.length)}</span></h3>${strip(cs.slice(0,20),true,r)}`:'')+
+      (as.length?`<h3 class="sec">Articles<span>${n(as.length)}</span></h3><div class="alist">${as.slice(0,30).map(acard).join('')}</div>`:'')+
       (vs.length?`<h3 class="sec">Videos<span>${n(vs.length)}</span></h3>${grid(vs,false,r)}`:'')||empty('No matches','Try fewer words, or a channel name.');
     return;
   }
@@ -378,23 +455,131 @@ function render(){
 }
 
 function renderContinue(){
-  const items=hist.map(h=>h.k==='c'?{h,x:lib.courses.find(c=>c.id===h.id)}:{h,x:lib.videos.find(v=>v.id===h.id)}).filter(e=>e.x);
-  const cs=items.filter(e=>e.h.k==='c').map(e=>e.x),vs=items.filter(e=>e.h.k==='v').map(e=>e.x);
+  const items=hist.map(h=>({h,x:h.k==='c'?lib.courses.find(c=>c.id===h.id):h.k==='a'?ART.articles.find(a=>a.id===h.id):lib.videos.find(v=>v.id===h.id)})).filter(e=>e.x);
+  const cs=items.filter(e=>e.h.k==='c').map(e=>e.x),vs=items.filter(e=>e.h.k==='v').map(e=>e.x),as=items.filter(e=>e.h.k==='a').map(e=>e.x);
   $('crumb').innerHTML=`<h2>Continue<span>${n(items.length)} recent</span></h2>${items.length?'<button class="link" id="clear-hist2">Clear</button>':''}`;
   const r={s:'all',a:null};
   $('v-list').innerHTML=items.length
-    ?(cs.length?`<h3 class="sec">Courses in progress<span>${n(cs.length)}</span></h3><div class="grid">${cs.map(x=>card(x,true,r)).join('')}</div>`:'')+
+    ?(as.length?`<h3 class="sec">Reading<span>${n(as.length)}</span></h3><div class="alist">${as.slice(0,12).map(acard).join('')}</div>`:'')+
+     (cs.length?`<h3 class="sec">Courses in progress<span>${n(cs.length)}</span></h3><div class="grid">${cs.map(x=>card(x,true,r)).join('')}</div>`:'')+
      (vs.length?`<h3 class="sec" style="margin-top:28px">Recently watched<span>${n(vs.length)}</span></h3><div class="grid">${vs.map(x=>card(x,false,r)).join('')}</div>`:'')
-    :empty('Nothing started yet','Open a course or a lecture and it will appear here, ready to pick up where you left off.');
+    :empty('Nothing started yet','Open a course, a lecture or an article and it will appear here, ready to pick up where you left off.');
 }
 
 function renderSettings(){
   $('s-when').textContent=lib.at?`Last built ${ago(lib.at)}.`:'Not loaded yet.';
-  $('s-stats').innerHTML=[[lib.videos.length,'videos'],[lib.courses.length,'courses'],[lib.channels.length,'channels']].map(([a,b])=>`<div><b>${n(a)}</b><span>${b}</span></div>`).join('');
+  $('s-stats').innerHTML=[[lib.videos.length,'videos'],[lib.courses.length,'courses'],[ART.articles.length,'articles'],[lib.channels.length,'channels']].map(([a,b])=>`<div><b>${n(a)}</b><span>${b}</span></div>`).join('');
   const per=TRACKS.map(s=>[s,lib.videos.filter(x=>x.s.includes(s)).length+lib.courses.filter(x=>x.s.includes(s)).length]);
   const max=Math.max(1,...per.map(p=>p[1]));
   $('s-bars').innerHTML=per.map(([s,c])=>`<div style="--c:var(--${s})"><a href="#browse/${s}">${esc(SHORT[s])}</a><span><i style="width:${Math.round(100*c/max)}%"></i></span><b>${n(c)}</b></div>`).join('');
 }
+
+// ---------- articles (your published knowledge-vault notes) ----------
+const mins=x=>Math.max(1,Math.round((x.w||0)/220));
+function acard(x){
+  const p=READ[x.id],pct=p?Math.min(100,Math.round(p.y*100)):null;
+  return `<a class="acard" style="--c:var(--${x.s})" href="#read/${encodeURI(x.id)}">
+    <div class="k">${esc(x.al)}${x.g?' › '+esc(x.g):''}</div><div class="at">${esc(x.t)}</div>${x.x?`<p>${esc(x.x)}</p>`:''}
+    <div class="am"><span>${mins(x)} min read</span>${pct!=null?`<span class="go">· ${pct>=97?'Read':pct+'% read'}</span>`:''}</div>
+    ${pct!=null?`<div class="prog"><i style="width:${pct}%"></i></div>`:''}</a>`;
+}
+function renderArticles(r){
+  const all=ART.articles;
+  const ts=['all',...Object.keys(ATR).filter(s=>all.some(x=>x.s===s))];
+  if(r.s!=='all'&&!ts.includes(r.s))ts.push(r.s);
+  $('tracks').innerHTML=ts.map(s=>[s,s==='all'?'All':SHORT[s]]).map(([s,l])=>
+    `<button class="trk" style="--c:var(--${s})" data-s="${s}" aria-pressed="${r.s===s}">${s==='all'?'':'<i></i>'}${esc(l)}</button>`).join('');
+  const inT=all.filter(x=>r.s==='all'||x.s===r.s);
+  const areas=[];for(const x of inT)if(!areas.some(a=>a[0]===x.a))areas.push([x.a,x.al]);
+  if(r.s==='all')$('areas').hidden=true;
+  else{
+    $('areas').hidden=false;
+    $('areas').innerHTML=`<button class="area" style="--c:var(--${r.s})" data-a="" aria-pressed="${!r.a}">All ${esc(SHORT[r.s])} <b>${n(inT.length)}</b></button>`+
+      areas.map(([k,l])=>`<button class="area" style="--c:var(--${r.s})" data-a="${esc(k)}" aria-pressed="${r.a===k}">${esc(l)} <b>${n(inT.filter(x=>x.a===k).length)}</b></button>`).join('');
+  }
+  const list=inT.filter(x=>!r.a||x.a===r.a);
+  const label=r.a&&(areas.find(a=>a[0]===r.a)||[])[1];
+  $('crumb').innerHTML=`<h2>${r.s==='all'?'Articles':esc(ATR[r.s])+(label?` <em>›</em> ${esc(label)}`:'')}<span>${n(list.length)} article${list.length===1?'':'s'}</span></h2>`;
+  if(!artLoaded&&!ART.at){$('v-list').innerHTML=skeleton();return}
+  if(!list.length){$('v-list').innerHTML=empty('No articles yet',all.length?'Nothing published in this track yet.':'Mark notes in knowledge-vault with <code>publish: true</code> (or list them in <code>publish.txt</code>) and they appear here after the next build.');return}
+  // group: all → by track, track → by area, area → by sub-folder
+  const key=x=>r.s==='all'?ATR[x.s]:!r.a?x.al:(x.g||'');
+  const groups=[];for(const x of list){const k=key(x);let g=groups.find(g=>g[0]===k);if(!g)groups.push(g=[k,[]]);g[1].push(x)}
+  $('v-list').innerHTML=groups.map(([k,xs])=>(k||groups.length>1?`<h3 class="sec">${esc(k||label||'Overview')}<span>${n(xs.length)}</span></h3>`:'')+`<div class="alist">${xs.map(acard).join('')}</div>`).join('');
+}
+
+// Markdown → HTML in the browser. marked, KaTeX and highlight.js load on first open.
+const CDN='https://cdn.jsdelivr.net/';
+let libsP=null;
+function libsReady(){
+  if(libsP)return libsP;
+  const css=h=>{const l=document.createElement('link');l.rel='stylesheet';l.href=CDN+h;document.head.append(l)};
+  const js=h=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=CDN+h;e.onload=ok;e.onerror=no;document.head.append(e)});
+  css('npm/katex@0.16.11/dist/katex.min.css');css('gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css');
+  return libsP=Promise.all([js('npm/marked@15.0.12/marked.min.js'),js('npm/katex@0.16.11/dist/katex.min.js').catch(()=>{}),js('gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js').catch(()=>{})]).catch(()=>{libsP=null});
+}
+function mdToHtml(md){
+  if(!window.marked)return`<pre style="white-space:pre-wrap">${esc(md)}</pre>`;
+  const math=[];
+  // $$…$$ and $…$ are protected from marked, then typeset by KaTeX (anything KaTeX rejects stays as plain text).
+  const src=LN.splitCode(md).map(seg=>seg.code?seg.s:seg.s.replace(/\$\$((?:[^$]|\$(?!\$))+?)\$\$/g,(all,tex,off,str)=>{
+    if(tex.length>3000||/\n\s*\n/.test(tex))return all;
+    const ls=str.lastIndexOf('\n',off-1)+1,le=str.indexOf('\n',off+all.length);
+    const display=!str.slice(ls,off).trim()&&!str.slice(off+all.length,le<0?undefined:le).trim();
+    math.push({tex,display,all});return`MATHPH${math.length-1}X`;
+  // inline $…$ (pandoc rule: no space just inside the dollars, no digit right after the closing one — so "$5 and $10" stays text)
+  }).replace(/(^|[^\\$])\$([^\s$](?:[^$\n]{0,300}?[^\s\\$])?)\$(?![\d$])/g,(all,pre,tex)=>{
+    math.push({tex,display:false,all:all.slice(pre.length)});return`${pre}MATHPH${math.length-1}X`;
+  })).join('');
+  let html=marked.parse(src,{gfm:true});
+  return html.replace(/MATHPH(\d+)X/g,(m,i)=>{const x=math[+i];
+    if(window.katex)try{return katex.renderToString(x.tex,{displayMode:x.display,throwOnError:true,strict:false})}catch{}
+    return esc(x.all)});
+}
+function finishProse(el){
+  const slug=LN.slugger();
+  for(const h of el.querySelectorAll('h1,h2,h3,h4,h5,h6'))h.id='h-'+slug(h.textContent);
+  for(const t of el.querySelectorAll('table')){const w=document.createElement('div');w.className='tw';t.replaceWith(w);w.append(t)}
+  for(const a of el.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(!h.startsWith('#')){a.target='_blank';a.rel='noopener'}}
+  for(const i of el.querySelectorAll('img')){i.loading='lazy';i.decoding='async'}
+  if(window.hljs)for(const c of el.querySelectorAll('pre code'))try{hljs.highlightElement(c)}catch{}
+}
+function toAnchor(id){const t=document.getElementById('h-'+id)||document.getElementById(id);if(t)t.scrollIntoView({block:'start'})}
+async function renderRead(r){
+  const el=$('v-read'),x=ART.articles.find(a=>a.id===r.id);
+  if(!x){el.dataset.id='';el.innerHTML=artLoaded?empty('Article not found','It may have been unpublished or moved.')+'<div class="more"><a class="btn" href="#articles">All articles</a></div>':skeleton();return}
+  if(el.dataset.id===x.id){if(r.an)toAnchor(r.an);return}
+  el.dataset.id=x.id;
+  const same=ART.articles.filter(a=>a.s===x.s&&a.a===x.a),i=same.indexOf(x),pv=same[i-1],nx=same[i+1];
+  el.innerHTML=`<article class="reader" style="--c:var(--${x.s})">
+    <nav class="rcrumb"><a href="${'#articles/'+x.s+'/'+x.a}">‹ ${esc(SHORT[x.s])} › ${esc(x.al)}</a><span>${mins(x)} min read</span></nav>
+    <div class="prose" id="prose"><div class="card sk"><div class="t"></div><div class="m"></div><div class="t"></div></div></div>
+    <nav class="pn">${pv?`<a href="#read/${encodeURI(pv.id)}"><span>‹ Previous</span>${esc(pv.t)}</a>`:''}${nx?`<a class="nx" href="#read/${encodeURI(nx.id)}"><span>Next ›</span>${esc(nx.t)}</a>`:''}</nav></article>`;
+  scrollTo({top:0});
+  remember('a',x.id);
+  let md=null;
+  try{const [res]=await Promise.all([fetch(x.f,{cache:'no-cache'}),libsReady()]);if(res.ok)md=await res.text()}catch{}
+  if(el.dataset.id!==x.id)return;
+  const pr=$('prose');
+  if(md==null){pr.innerHTML=empty('Couldn’t load this article','Check your connection and try again.');return}
+  pr.innerHTML=mdToHtml(md);finishProse(pr);
+  const at=READ[x.id];
+  requestAnimationFrame(()=>{if(r.an)toAnchor(r.an);else if(at&&at.y>0.02&&at.y<0.97)scrollTo({top:at.y*(document.documentElement.scrollHeight-innerHeight)})});
+}
+// remember how far you've read each article (this device only)
+let readT=0;
+addEventListener('scroll',()=>{
+  const id=$('v-read').dataset.id;if(!id||$('v-read').hidden||!$('prose')||$('prose').querySelector('.sk'))return;
+  const max=document.documentElement.scrollHeight-innerHeight;if(max<=0)return;
+  READ[id]={y:Math.min(1,scrollY/max),at:Date.now()};
+  clearTimeout(readT);readT=setTimeout(()=>LS.set('lh.read',READ),400);
+},{passive:true});
+// the notes' own "#section" links (tables of contents) scroll within the article
+document.addEventListener('click',e=>{
+  const a=e.target.closest('#prose a[href^="#"]');if(!a)return;
+  const h=a.getAttribute('href');if(h.startsWith('#read/'))return;
+  e.preventDefault();toAnchor(dec(h.slice(1)));
+});
 
 // ---------- history ----------
 function remember(k,id){hist=[{k,id,at:Date.now()},...hist.filter(h=>!(h.k===k&&h.id===id))].slice(0,60);LS.set('lh.hist',hist)}
@@ -454,10 +639,10 @@ $('reset').onclick=()=>{lib={videos:[],courses:[],channels:[],at:0};LS.set('lh.l
 $('close').onclick=closeDlg;
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
-addEventListener('hashchange',()=>{if($('dlg').open){$('player').innerHTML='';$('d-lessons').innerHTML='';curCourse=null;$('dlg').close()}shown=PAGE;render();toTop();if(route().v==='search')setTimeout(()=>$('q').focus(),50)});
+addEventListener('hashchange',()=>{if($('dlg').open){$('player').innerHTML='';$('d-lessons').innerHTML='';curCourse=null;$('dlg').close()}shown=PAGE;const rv=route().v;if(rv!=='read')toTop();render();if(rv==='search')setTimeout(()=>$('q').focus(),50)});
 
 // On open (and whenever you come back to the app): load GitHub's latest build.
-async function sync(){await loadRemote();render()}
+async function sync(){await Promise.all([loadRemote(),loadArticles()]);render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lib.at>STALE)sync()});
 if(!location.hash&&ui.last)history.replaceState(null,'',ui.last);
 render();

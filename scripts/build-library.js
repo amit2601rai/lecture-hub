@@ -14,6 +14,14 @@ const SITE = path.join(__dirname, '..', 'site');
 const KEY = process.env.YT_API_KEY;
 const [owner, repo] = (process.env.GITHUB_REPOSITORY || '/').split('/');
 const PREV_URL = process.env.PREV_URL || (owner && `https://${owner}.github.io/${repo}/library.json`);
+// The repo was renamed lecture-hub -> learning-hub; if the new site has no library yet, start from the old one.
+const LEGACY_URL = owner && repo !== 'lecture-hub' ? `https://${owner}.github.io/lecture-hub/library.json` : null;
+const getJSON = async (...urls) => {
+  for (const u of urls.filter(Boolean)) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch {}
+  }
+  return null;
+};
 
 async function yt(p, params) {
   const u = new URL('https://www.googleapis.com/youtube/v3/' + p);
@@ -30,12 +38,7 @@ async function yt(p, params) {
 
 async function previous() {
   // Start from the library currently live on the site so history accumulates.
-  if (!PREV_URL) return {};
-  try {
-    const r = await fetch(PREV_URL, { cache: 'no-store' });
-    if (r.ok) return await r.json();
-  } catch {}
-  return {};
+  return (await getJSON(PREV_URL, LEGACY_URL)) || {};
 }
 
 // Lesson lists for every course -> site/lessons.json ({ playlistId: { n, v: [[videoId, title], ...] } }).
@@ -46,7 +49,7 @@ const MAX_LESSON_FETCHES = 1000;
 async function buildLessons(courses, log) {
   let prevL = {};
   if (PREV_URL) {
-    try { const r = await fetch(PREV_URL.replace(/library\.json$/, 'lessons.json'), { cache: 'no-store' }); if (r.ok) prevL = await r.json(); } catch {}
+    prevL = (await getJSON(PREV_URL.replace(/library\.json$/, 'lessons.json'), LEGACY_URL && LEGACY_URL.replace(/library\.json$/, 'lessons.json'))) || {};
   }
   const out = {}, todo = [];
   for (const c of courses) {
@@ -101,7 +104,7 @@ function enrich(lib, lessons, playlists) {
 // Coverage report: items per track and area, "Other" (no area), and sample titles.
 // Printed to the log and to the run's summary page on GitHub.
 function report(lib) {
-  const lines = ['## LectureHub coverage', ''];
+  const lines = ['## Learning Hub coverage', ''];
   for (const s of Object.keys(LH.SUBJ)) {
     const items = [...lib.videos.map(x => ({ ...x, k: 'v' })), ...lib.courses.map(x => ({ ...x, k: 'c' }))].filter(x => x.s.includes(s));
     const by = {}, other = [];

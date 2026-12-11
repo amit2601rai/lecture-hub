@@ -6,6 +6,8 @@ on:
   schedule:
     - cron: "17 */3 * * *"   # every 3 hours (UTC)
   workflow_dispatch:          # "Run workflow" button for a manual refresh
+  repository_dispatch:        # sent by knowledge-vault on push (optional, see README)
+    types: [vault-updated]
 
 permissions:
   contents: read
@@ -19,17 +21,34 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_VAULT: ${{ secrets.VAULT_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v5
+      # Private notes repo, read with a fine-grained read-only token. It is checked out next to site/,
+      # never inside it: only the notes build-articles.js selects are copied into the published site.
+      - name: Check out knowledge-vault (private)
+        if: env.HAS_VAULT == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: amit2601rai/knowledge-vault
+          token: ${{ secrets.VAULT_TOKEN }}
+          path: vault
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Self-test (classifier + parsers, offline)
-        run: node scripts/selftest.js
+        run: node scripts/selftest.js && node scripts/articles-selftest.js
       - name: Build library.json
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: node scripts/build-library.js
+      - name: Build articles (published notes only)
+        run: node scripts/build-articles.js vault
+      - name: Remove the vault checkout
+        if: always()
+        run: rm -rf vault
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
