@@ -4,7 +4,7 @@ Two kinds of material per track, in one app:
 - **Videos & Courses**: university lectures and course series from YouTube in five tracks: **Physics · Space · Maths · Computer Science · AI Research**. Each track is split into areas (e.g. CS › Distributed Systems, Databases & Storage, Streaming & Big Data). AI Research means how AI works (models, theory, the maths), not using AI tools.
 - **Articles**: your own notes from the private `knowledge-vault` repo, but **only the ones you publish**, rendered with maths (KaTeX), code highlighting, tables of contents and links between notes.
 
-Site: https://amit2601rai.github.io/lecture-hub/ (open in Safari → Share → **Add to Home Screen**)
+Site: https://amit2601rai.github.io/learning-hub/ (open in Safari → Share → **Add to Home Screen**). The old `/lecture-hub/` address stops working after the rename.
 
 ## Articles: publishing notes from knowledge-vault
 Nothing in the vault is public unless you opt it in. Either:

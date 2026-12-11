@@ -7,7 +7,7 @@
 const LH = require('../site/core.js');
 
 const HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (compatible; LectureHub/1.0; +https://github.com)',
+  'User-Agent': 'Mozilla/5.0 (compatible; LearningHub/1.0; +https://github.com)',
   'Accept-Language': 'en-US,en;q=0.9',
   Cookie: 'CONSENT=YES+1; SOCS=CAI',
 };

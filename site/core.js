@@ -1,4 +1,4 @@
-// LectureHub core: topic classifier + YouTube fetch/merge logic.
+// Learning Hub core: topic classifier + YouTube fetch/merge logic.
 // Shared by the web page (window.LH) and the GitHub Action build script (require).
 (function (root) {
   // Five tracks. Distributed systems, databases and streaming live inside 'cs' as areas.
